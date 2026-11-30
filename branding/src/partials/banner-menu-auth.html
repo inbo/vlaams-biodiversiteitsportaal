@@ -2,6 +2,7 @@
                             <li>
                                 <a
                                     id="loginButton"
+                                    data-testid="auth-login"
                                     class="loginBtn login-button hidden-on-logged-in login-status-dependent"
                                     href="::loginURL::"
                                     rel="nofollow"
@@ -17,6 +18,7 @@
                                 <a
                                     class="myProfileBtn hidden-on-logged-out login-status-dependent"
                                     href="/my-profile.html"
+                                    data-testid="auth-my-profile"
                                 >
                                     <i class="fa fa-id-badge submenu-icon"></i>
                                     <span data-i18n="nav.myprofile"
@@ -33,6 +35,7 @@
                                 <a
                                     class="myProfileBtn hidden-on-logged-out login-status-dependent"
                                     href="/lists/my-lists"
+                                    data-testid="auth-my-lists"
                                 >
                                     <i
                                         class="fa fa-list-check submenu-icon"
@@ -46,6 +49,7 @@
                             <li>
                                 <a
                                     id="my-annotated-records"
+                                    data-testid="auth-my-annotation"
                                     class="myProfileBtn hidden-on-logged-out login-status-dependent"
                                     href=""
                                 >
@@ -61,6 +65,7 @@
                                 <a
                                     class="myProfileBtn hidden-on-logged-out login-status-dependent"
                                     href="/alerts/"
+                                    data-testid="auth-my-alerts"
                                 >
                                     <i class="fa fa-bell submenu-icon"></i>
                                     <span data-i18n="nav.profile.alerts"
@@ -73,6 +78,7 @@
                                 <a
                                     class="myProfileBtn hidden-on-logged-out login-status-dependent"
                                     href="/spatial-hub/?tool=log"
+                                    data-testid="auth-my-analysis"
                                 >
                                     <i class="fa fa-map submenu-icon"></i>
                                     <span
@@ -88,6 +94,7 @@
                             <li>
                                 <a
                                     id="logoutButton"
+                                    data-testid="auth-logout"
                                     class="logoutBtn logout-button hidden-on-logged-out login-status-dependent"
                                     href="::logoutURL::"
                                 >
