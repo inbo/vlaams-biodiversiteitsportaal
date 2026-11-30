@@ -11,7 +11,10 @@ import fg from "fast-glob";
 import path, { basename, dirname, extname } from "node:path";
 import { createClient, defaultPlugins } from "@hey-api/openapi-ts";
 import type { PreRenderedChunk } from "rollup";
-import { generateNewsPartial } from "./template-news";
+import {
+    generateNewsPartial,
+    generateRecentPostsJson,
+} from "./template-news";
 import { buildBootstrap5Bundle } from "./bs5-bundle";
 
 const replacements = {
@@ -189,6 +192,18 @@ export default {
             enforce: "pre",
             async buildStart() {
                 await generateNewsPartial();
+            },
+        },
+        // News feed polled by the alerts service ("Nieuws en updates" alert)
+        {
+            name: "generate-recent-posts-json",
+            apply: "build",
+            async generateBundle() {
+                this.emitFile({
+                    type: "asset",
+                    fileName: "recentposts.json",
+                    source: await generateRecentPostsJson(),
+                });
             },
         },
         // Workaround for vite-plugin-handlebars@1.5.0 Windows path separator bugs:

@@ -3,12 +3,12 @@ ARG BUILDPLATFORM=linux/amd64
 
 # What is built: one source of truth per repo, used for the checkouts AND the labels of the final image.
 # COMMITs must be full commit SHAs (checked after each checkout).
-# Branch upgrade-develop
+# Branch develop-vbp
 ARG DOWNLOADS_PLUGIN_SOURCE=https://github.com/inbo/vbp-downloads-plugin.git
 ARG DOWNLOADS_PLUGIN_COMMIT=d3ab750802f0eaabbdbdbca215754a845e307ff5
-# Branch upgrade-develop
+# Branch feature/map-auto-display (develop-vbp + configurable grid layers and auto display modes, #1322)
 ARG BIOCACHE_HUBS_SOURCE=https://github.com/inbo/vbp-biocache-hubs.git
-ARG BIOCACHE_HUBS_COMMIT=f13324a1ca29f8d4f3ec2cfc9aeb82d4dae75b41
+ARG BIOCACHE_HUBS_COMMIT=32d0f7f4cc329fd6ef0b4390d33deeeebc41167d
 # Stock ALA, branch develop
 ARG ALA_HUB_SOURCE=https://github.com/AtlasOfLivingAustralia/ala-hub
 ARG ALA_HUB_COMMIT=0955e37614df501273d2cce716cf8deba669ad04

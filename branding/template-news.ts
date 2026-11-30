@@ -9,6 +9,7 @@ import { parse } from "yaml";
 import { formatDate } from "./template-pages";
 
 export interface NewsItem {
+    slug: string;
     title: string;
     date: string;
     dateFormatted: string;
@@ -36,6 +37,7 @@ export async function loadNewsItems(
         const slug = basename(file).replace(/\.md$/, "");
 
         items.push({
+            slug,
             title: frontMatter.title ?? "",
             date: frontMatter.date,
             dateFormatted: formatDate(frontMatter.date),
@@ -71,5 +73,36 @@ export const generateNewsPartial = async () => {
         resolve(__dirname, "src/index/news-cards.html"),
         newsCardsHtml,
         "utf-8",
+    );
+};
+
+// Site the news links in alert e-mails point to. The same branding build is
+// deployed on dev and prod, so (like imageUrl above) this is the prod site.
+const SITE_URL = "https://natuurdata.inbo.be";
+
+const escapeHtml = (value: string) =>
+    value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+
+/**
+ * News feed for the alerts "blogs" query (served at /recentposts.json).
+ * Alerts renders the records with the WordPress REST shape
+ * (id, link, title.rendered, excerpt.rendered) and detects new posts by id.
+ */
+export const generateRecentPostsJson = async (): Promise<string> => {
+    const newsItems = await loadNewsItems();
+    return JSON.stringify(
+        newsItems.map((item) => ({
+            id: item.slug,
+            date: item.date,
+            link: new URL(item.url, SITE_URL).href,
+            title: { rendered: escapeHtml(item.title) },
+            excerpt: { rendered: escapeHtml(item.excerpt) },
+        })),
+        null,
+        2,
     );
 };

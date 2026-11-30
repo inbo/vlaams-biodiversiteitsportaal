@@ -23,6 +23,15 @@ initAuthUi();
 async function setAuthMenuStatus() {
     await uiReady;
 
+    // Shared with the React header of @inbo/vbp-branding, for the e2e tests:
+    // "loading" (set in the html) until the auth state is known
+    const signedIn = (await getUser()) !== null && (await isLoggedIn());
+    document
+        .querySelectorAll<HTMLElement>('[data-testid="auth-menu"]')
+        .forEach((element) => {
+            element.dataset.authState = signedIn ? "signed-in" : "signed-out";
+        });
+
     Array.from(
         document.getElementsByClassName("login-status-dependent"),
     ).forEach(async (element) => {
