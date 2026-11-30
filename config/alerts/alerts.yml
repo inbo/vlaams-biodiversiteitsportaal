@@ -64,14 +64,17 @@ biocacheService:
   baseURL: "${common.protocol}://${common.domain}/biocache-service"
 biocache:
   baseURL: "${common.protocol}://${common.domain}/biocache-hub"
+# Only used to seed the spatial layers query (/layers.json), which spatial-service serves
 spatial:
-  baseURL: "${common.protocol}://${common.domain}/spatial-hub"
+  baseURL: "${common.protocol}://${common.domain}/spatial-service"
 collectory:
   baseURL: "${common.protocol}://${common.domain}/collectory"
 collectoryService:
   baseURL: "${common.protocol}://${common.domain}/collectory/ws"
+# Species lists UI. The API lives under /api/lists/ws: the seeded "Soortenlijsten" query
+# uses lists.baseURL for both, so its base_url has to be set to /api/lists/ws in the DB.
 lists:
-  baseURL: "${common.protocol}://${common.domain}/species-list"
+  baseURL: "${common.protocol}://${common.domain}/lists"
 speciesPages:
   searchURL: "${common.protocol}://${common.domain}/bie-hub/species/Tiliqua+rugosa"
   searchTitle: Shingle-back
