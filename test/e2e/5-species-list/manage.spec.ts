@@ -38,7 +38,7 @@ async function createList(page: Page, listName: string, scientificName: string) 
   await page.locator('input[name="title"]').fill(listName);
   await page.locator('textarea[name="description"]').fill(DESCRIPTION);
   await page.locator('input[placeholder="Lijsttype"]').click();
-  await page.getByRole("option", { name: "Testing List" }).click();
+  await page.getByRole("option", { name: "Testen", exact: true }).click();
 
   // While ingesting, the UI polls the progress endpoint
   let progress: Record<string, unknown> | undefined;
@@ -101,7 +101,7 @@ test.describe("Species list - manage", () => {
     await createList(page, listName, "Cryphaea heteromalla");
 
     await page.locator('button[aria-label="Metadata bewerken"]').click();
-    const modal = page.locator(".mantine-Modal-root").filter({ hasText: "Lijstmetadata bewerken" });
+    const modal = page.getByRole("dialog", { name: "Lijstmetadata bewerken" });
     await expect(modal).toBeVisible();
 
     // Wait for the pre-filled values, so we edit the real inputs and not a
@@ -114,8 +114,7 @@ test.describe("Species list - manage", () => {
     await description.fill(editedDescription);
     await modal.getByRole("button", { name: "Bijwerken" }).click();
 
-    // The closed modal's root can linger hidden in the DOM, so check the
-    // notification instead of the modal disappearing
+    await expect(modal).toBeHidden();
     await expect(page.locator(".mantine-Notification-root")).toContainText("succesvol bijgewerkt");
     await expect(page.locator("h4")).toContainText(editedTitle);
 
@@ -151,23 +150,27 @@ test.describe("Species list - manage", () => {
           .first()
           .click();
 
-        const modal = page.locator(".mantine-Modal-root").filter({ hasText: name });
+        const modal = page.getByRole("dialog", { name: "Lijst verwijderen bevestigen" });
         await expect(modal).toBeVisible();
+        await expect(modal).toContainText(name);
         const [deleted] = await Promise.all([
           page.waitForResponse(isApiCall("DELETE", new RegExp(`/api/lists/v2/delete/${id}$`)), {
             timeout: 60_000,
           }),
-          modal.getByRole("button", { name: "Confirm" }).click(),
+          modal.getByRole("button", { name: "Bevestigen" }).click(),
         ]);
         expect(deleted.status(), `delete ${id} response`).toBe(200);
         await expect(page).not.toHaveURL(new RegExp(`/lists/list/${id}`), { timeout: 15_000 });
       });
     }
 
-    // Wait for the real data (the user's lists include the ABV Trend list),
-    // so a slow load can't hide a leftover test list
+    // Wait until the lists are loaded (the search box is disabled while the
+    // skeleton rows show), so a slow load can't hide a leftover test list.
+    // The user may own no other lists.
     await page.goto("/lists/my-lists");
-    await expect(page.locator("table tbody")).toContainText("ABV Trend Soortenlijst", { timeout: 30_000 });
+    await expect(page.locator('input[placeholder="Zoek lijsten op naam of soort"]')).toBeEnabled({
+      timeout: 30_000,
+    });
     await expect(page.locator("table tbody")).not.toContainText(TEST_LIST_PREFIX);
   });
 });
