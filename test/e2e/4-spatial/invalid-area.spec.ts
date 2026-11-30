@@ -28,7 +28,8 @@ test.describe("Spatial - invalid area", () => {
     // Graceful error, portal stays usable
     const alert = page.locator(".bootbox");
     await expect(alert).toBeVisible({ timeout: 90_000 });
-    await expect(alert).toContainText("error");
+    // e.g. "Invalid WKT: found non-noded intersection between ..."
+    await expect(alert).toContainText(/error|invalid/i);
     await alert.locator(".modal-footer button").click();
     await expect(map).toBeVisible();
   });
