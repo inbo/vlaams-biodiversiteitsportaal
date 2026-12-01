@@ -6,9 +6,9 @@ ARG BUILDPLATFORM=linux/amd64
 # Branch develop-vbp
 ARG DOWNLOADS_PLUGIN_SOURCE=https://github.com/inbo/vbp-downloads-plugin.git
 ARG DOWNLOADS_PLUGIN_COMMIT=d3ab750802f0eaabbdbdbca215754a845e307ff5
-# Branch feature/map-auto-display (develop-vbp + configurable grid layers and auto display modes, #1322)
+# Branch develop-vbp
 ARG BIOCACHE_HUBS_SOURCE=https://github.com/inbo/vbp-biocache-hubs.git
-ARG BIOCACHE_HUBS_COMMIT=32d0f7f4cc329fd6ef0b4390d33deeeebc41167d
+ARG BIOCACHE_HUBS_COMMIT=dd9d6f6d609b6db8351c6d83e530d0b11aadb0c8
 # Stock ALA, branch develop
 ARG ALA_HUB_SOURCE=https://github.com/AtlasOfLivingAustralia/ala-hub
 ARG ALA_HUB_COMMIT=0955e37614df501273d2cce716cf8deba669ad04
