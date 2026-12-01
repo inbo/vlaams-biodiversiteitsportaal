@@ -5,7 +5,7 @@ ARG BUILDPLATFORM=linux/amd64
 # COMMIT must be a full commit SHA (checked after the checkout).
 ARG SOURCE=https://github.com/inbo/vbp-biocache-service.git
 # Branch develop-vbp
-ARG COMMIT=736b958f99bb19d67b373aa8e4eb67add3b8a75f
+ARG COMMIT=68818d2958006ce5b6183e2005fa4ec6a23b643b
 # App version at COMMIT (build.gradle), used for the war name and the labels
 ARG APP_VERSION=3.10.0-SNAPSHOT
 
