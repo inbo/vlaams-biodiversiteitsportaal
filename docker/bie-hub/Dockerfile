@@ -5,7 +5,7 @@ ARG BUILDPLATFORM=linux/amd64
 # COMMIT must be a full commit SHA (checked after the checkout).
 ARG SOURCE=https://github.com/inbo/vbp-ala-bie-hub.git
 # Branch develop-vbp
-ARG COMMIT=9a282629b02b3ee0f23cdf60be0a21d0e748051a
+ARG COMMIT=94a18ce9efd820679416ba15f7b90e315c889a8f
 # App version at COMMIT (build.gradle), used for the war name and the labels
 ARG APP_VERSION=4.2.0-SNAPSHOT
 

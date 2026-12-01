@@ -66,8 +66,11 @@ wikipedia:
 
 ecopedia:
   url: https://www.ecopedia.be
+  # Overridden from the AWS secret /inbo/<application>/bie-hub in deployed environments
   username: my-ecopedia-username
   password: my-super-secret-password
+  # Per hub instance
+  requestsPerSecond: 2
 
 # Skin and layout
 skin:
@@ -136,6 +139,12 @@ literature:
     extend: False
   genbank:
     url: https://eutils.ncbi.nlm.nih.gov
+    # Identifies us to NCBI E-utilities (https://www.ncbi.nlm.nih.gov/books/NBK25497/)
+    tool: vbp-bie-hub
+    # Optional; overridden from the AWS secret in deployed environments. With a key NCBI allows 10 requests/s, without 3, per IP.
+    apiKey:
+    # Per hub instance; defaults to 2 without and 8 with an API key. Keep the sum over instances sharing a NAT IP under NCBI's limit.
+    # requestsPerSecond: 2
   scholar:
     url: https://scholar.google.com
   google:

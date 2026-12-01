@@ -31,6 +31,26 @@
         </resources>
     </cache>
 
+    <!-- GenBank sequence lists change slowly; NCBI rate limits us per IP -->
+    <cache alias="genbankCache">
+        <expiry>
+            <ttl unit="days">7</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">20000</heap>
+        </resources>
+    </cache>
+
+    <!-- Whole Ecopedia JSON:API responses (can be tens of kB each) for the species with an Ecopedia tab -->
+    <cache alias="ecopediaCache">
+        <expiry>
+            <ttl unit="days">1</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">5000</heap>
+        </resources>
+    </cache>
+
     <cache alias="userDetailsCache">
         <expiry>
             <ttl unit="days">1</ttl>
