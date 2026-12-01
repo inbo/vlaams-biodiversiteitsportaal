@@ -31,8 +31,9 @@ jobs:
           CONFIG_COMPONENTS: "alerts apikey bie-hub bie-index biocache-hub biocache-service collectory data-quality-filter-service grafana image-service logger namematching-service regions solr spatial-hub spatial-service species-list"
           DOCKER_COMPONENTS: "alerts apikey bie-hub bie-index biocache-hub biocache-service collectory data-quality-filter-service image-service logger namematching-service regions spatial-hub spatial-service species-list"
         run: |
-          # Only versions released by this run, so explicit version pins on the terraform dev branch are kept
-          CHANGED_VERSIONS='{}'
+          # Latest version of every component, so a failed deploy is caught up by the next run.
+          # This overwrites any manual version pins in the terraform dev branch.
+          ALL_VERSIONS='{}'
 
           # Branding
           export COMPONENT=branding
@@ -42,7 +43,9 @@ jobs:
           if [ "${number_of_changes_since_last_tag}" != "0" ]; then
             echo "Setting new version for branding ${component} to ${new_version} with ${number_of_changes_since_last_tag} changes"
             echo "branding_version=${new_version}" >> "$GITHUB_OUTPUT"
-            CHANGED_VERSIONS="{\"branding\": \"${new_version}\"}"
+            ALL_VERSIONS="{\"branding\": \"${new_version}\"}"
+          else
+            ALL_VERSIONS="{\"branding\": \"${previous_version}\"}"
           fi
 
           # Configs
@@ -55,7 +58,9 @@ jobs:
             if [ "${number_of_changes_since_last_tag}" != "0" ]; then
               echo "Setting new version for config ${component} to ${new_version} with ${number_of_changes_since_last_tag} changes"
               CONFIG_VERSIONS=$(jq -c ". += {\"${component}\": \"v${new_version}\"}" <<< ${CONFIG_VERSIONS})
-              CHANGED_VERSIONS=$(jq -c ".config += {\"${component}\": \"v${new_version}\"}" <<< ${CHANGED_VERSIONS})
+              ALL_VERSIONS=$(jq -c ".config += {\"${component}\": \"v${new_version}\"}" <<< ${ALL_VERSIONS})
+            else
+              ALL_VERSIONS=$(jq -c ".config += {\"${component}\": \"v${previous_version}\"}" <<< ${ALL_VERSIONS})
             fi
           done
           echo "config_versions=${CONFIG_VERSIONS}" >> "$GITHUB_OUTPUT"
@@ -72,19 +77,21 @@ jobs:
               echo "Setting new version for docker ${component} to ${new_version} with ${number_of_changes_since_last_tag} changes"
               DOCKER_VERSIONS=$(jq -c ". += {\"${component}\": \"${new_version}\"}" <<< ${DOCKER_VERSIONS})
               DOCKER_BUILD_MATRIX=$(jq -c ". += [{\"name\": \"${component}\", \"version\": \"${new_version}\"}]" <<< ${DOCKER_BUILD_MATRIX})
-              CHANGED_VERSIONS=$(jq -c ".docker += {\"${component}\": \"${new_version}\"}" <<< ${CHANGED_VERSIONS})
+              ALL_VERSIONS=$(jq -c ".docker += {\"${component}\": \"${new_version}\"}" <<< ${ALL_VERSIONS})
+            else
+              ALL_VERSIONS=$(jq -c ".docker += {\"${component}\": \"${previous_version}\"}" <<< ${ALL_VERSIONS})
             fi
           done
           echo "docker_versions=${DOCKER_VERSIONS}" >> "$GITHUB_OUTPUT"
           echo "docker_build_matrix=${DOCKER_BUILD_MATRIX}" >> "$GITHUB_OUTPUT"
-          echo "changed_versions=${CHANGED_VERSIONS}" >> "$GITHUB_OUTPUT"
+          echo "all_versions=${ALL_VERSIONS}" >> "$GITHUB_OUTPUT"
 
     outputs:
       branding_version: ${{ steps.versions.outputs.branding_version }}
       config_versions: ${{ toJSON(steps.versions.outputs.config_versions) }}
       docker_versions: ${{ toJSON(steps.versions.outputs.docker_versions) }}
       docker_build_matrix: ${{ steps.versions.outputs.docker_build_matrix }}
-      changed_versions: ${{ toJSON(steps.versions.outputs.changed_versions) }}
+      all_versions: ${{ toJSON(steps.versions.outputs.all_versions) }}
 
   build-and-release-branding:
     runs-on: [self-hosted]
@@ -324,8 +331,8 @@ jobs:
           # Replay the branch's own commits (automated and manual) on top of the latest dev
           git rebase origin/dev || { git rebase --abort; exit 1; }
 
-          # Apply only the versions released by this run, so pins on dev are kept
-          cat <<< $(jq '. = . * ${{ fromJSON(needs.get-versions.outputs.changed_versions) }}' ./versions.json) > ./versions.json
+          # Set every component to its latest released version
+          cat <<< $(jq '. = . * ${{ fromJSON(needs.get-versions.outputs.all_versions) }}' ./versions.json) > ./versions.json
           git diff --quiet || git commit -am "Github actions: automated update of versions"
 
           if git diff --quiet origin/dev HEAD; then
