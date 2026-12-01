@@ -5,7 +5,7 @@ ARG BUILDPLATFORM=linux/amd64
 # COMMIT must be a full commit SHA (checked after the checkout).
 ARG SOURCE=https://github.com/inbo/vbp-spatial-service.git
 # Branch develop-vbp
-ARG COMMIT=b22aadfad403f7994332528fe743c7fba7097b88
+ARG COMMIT=7fb406006a7aad40901c28dbace985f0795b5a54
 # App version at COMMIT (build.gradle), used for the war name and the labels
 ARG APP_VERSION=3.2.0-SNAPSHOT
 
