@@ -243,3 +243,7 @@ environments:
   local:
     dataSource:
       dbCreate: none
+  inbo_dev:
+    # Interpret the taxon fields (taxonKey, scientificName, ...) of GBIF downloads with the
+    # Catalogue of Life eXtended Release instead of the obsolete GBIF Backbone Taxonomy.
+    gbifDownloadChecklistKey: 7ddf754f-d193-4cc9-b351-99906754a03b

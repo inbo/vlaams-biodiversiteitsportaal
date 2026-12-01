@@ -5,7 +5,7 @@ ARG BUILDPLATFORM=linux/amd64
 # COMMIT must be a full commit SHA (checked after the checkout).
 ARG SOURCE=https://github.com/inbo/vbp-collectory.git
 # Branch gbif-automatic-sync
-ARG COMMIT=3e8b942210cd49da637a91ad6222b3f3a68863cf
+ARG COMMIT=45667eab426ac0ba94d564477164e5c97a85107d
 # App version at COMMIT (build.gradle), used for the war name and the labels
 ARG APP_VERSION=6.4.0-SNAPSHOT
 
