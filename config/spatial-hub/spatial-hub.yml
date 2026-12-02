@@ -235,6 +235,10 @@ lists:
   # The legacy /ws paths are still served by the new service
   threatenedSpeciesUrl: "/ws/speciesList/?isThreatened=eq:true&isAuthoritative=eq:true"
   invasiveSpeciesUrl: "/ws/speciesList/?isInvasive=eq:true&isAuthoritative=eq:true"
+  areaReportSpeciesLists:
+    - name: "Soortenbesluit"
+      query: "species_list_uid:dr391"
+      defaultSelected: true
   facets: True
   migratoryDR:
   iconicSpeciesDR:
