@@ -4,8 +4,8 @@ ARG BUILDPLATFORM=linux/amd64
 # What is built: one source of truth, used for the checkout AND the labels of the final image.
 # COMMIT must be a full commit SHA (checked after the checkout).
 ARG SOURCE=https://github.com/inbo/vbp-spatial-hub.git
-# Branch fix/species-task-input (on top of fix/1234-area-error-handling)
-ARG COMMIT=a76364bf9ebe9468f9c41287fd515e7fd585c7cc
+# Branch develop-vbp
+ARG COMMIT=0eb29ffb948fe007d582bc5d537bf378ff0ad5f7
 # App version at COMMIT (build.gradle), used for the war name and the labels
 ARG APP_VERSION=3.2.0-SNAPSHOT
 
