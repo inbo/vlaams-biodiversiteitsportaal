@@ -1,4 +1,8 @@
 ---
+# Own logback config (copy of common) that logs "Unrecognised recordUUID" as WARN instead of ERROR
+logging:
+  config: /config/biocache-hub/logback.xml
+
 ### OIDC Credentials ###
 security:
   jwt:
