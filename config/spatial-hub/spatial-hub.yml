@@ -234,16 +234,14 @@ lists:
   ingestTimeoutMs: 120000
   # Rows in the area report. This replaces spatial-hub's default list entirely, so the
   # invasive/threatened entries must be repeated here. 'url' entries are resolved through the
-  # lists service (the legacy /ws paths are still served by the new service); 'i18n' is a
-  # spatial-hub messages key that translates 'name'. See lists.areaReportSpeciesLists in
+  # lists service (the legacy /ws paths are still served by the new service). Names are also
+  # spatial-hub messages keys, so they can be translated. See lists.areaReportSpeciesLists in
   # spatial-hub's application.yml for all options.
   areaReportSpeciesLists:
     - name: "Invasive Species"
-      i18n: 370
       url: "/ws/speciesList/?isInvasive=eq:true&isAuthoritative=eq:true"
       defaultSelected: true
     - name: "Threatened Species"
-      i18n: 371
       url: "/ws/speciesList/?isThreatened=eq:true&isAuthoritative=eq:true"
       defaultSelected: true
     - name: "Soortenbesluit"
