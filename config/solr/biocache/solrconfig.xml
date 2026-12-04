@@ -315,9 +315,13 @@
              'soft' commit which only ensures that changes are visible
              but does not ensure that data is synced to disk.  This is
              faster and more near-realtime friendly than a hard commit.
+
+             Overridable per collection, e.g. CREATE with
+             property.solr.autoSoftCommit.maxTime=-1 to disable it for
+             collections that are bulk loaded and committed explicitly.
           -->
         <autoSoftCommit>
-            <maxTime>30000</maxTime>
+            <maxTime>${solr.autoSoftCommit.maxTime:30000}</maxTime>
         </autoSoftCommit>
 
         <!-- Update Related Event Listeners
