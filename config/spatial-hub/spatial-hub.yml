@@ -233,10 +233,17 @@ lists:
   # Max time to wait for a newly created list to be ingested (ms)
   ingestTimeoutMs: 120000
   # Rows in the area report, keyed by label (also the spatial-hub messages key, so it can be
-  # translated). Merged with spatial-hub's defaults (Invasive Species, Threatened Species) by
-  # label; those use the legacy /ws paths, which the new lists service still serves. See
-  # lists.areaReportSpeciesLists in spatial-hub's application.yml for all options.
+  # translated). Merged with spatial-hub's defaults by label; Invasive Species and Threatened
+  # Species are spelled out here anyway so the full set is visible in one place. The legacy
+  # /ws paths are still served by the new lists service. See lists.areaReportSpeciesLists in
+  # spatial-hub's application.yml for all options.
   areaReportSpeciesLists:
+    Invasive Species:
+      url: "/ws/speciesList/?isInvasive=eq:true&isAuthoritative=eq:true"
+      defaultSelected: true
+    Threatened Species:
+      url: "/ws/speciesList/?isThreatened=eq:true&isAuthoritative=eq:true"
+      defaultSelected: true
     Soortenbesluit:
       query: "species_list_uid:dr391"
       defaultSelected: true
