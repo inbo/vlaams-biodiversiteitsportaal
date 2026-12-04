@@ -246,10 +246,12 @@ lists:
       name: "Threatened Species"
       url: "/ws/speciesList/?isThreatened=eq:true&isAuthoritative=eq:true"
       defaultSelected: true
+    # The Soortenbesluit list has a different id in each environment: its query is set per
+    # environment under 'environments' below, and the row stays hidden where none is set.
     soortenbesluit:
       name: "Soortenbesluit"
-      query: "species_list_uid:dr391"
       defaultSelected: true
+      enabled: false
   facets: True
   migratoryDR:
   iconicSpeciesDR:
@@ -627,6 +629,11 @@ environments:
   inbo_dev:
     assets:
       bundle: true
+    lists:
+      areaReportSpeciesLists:
+        soortenbesluit:
+          query: "species_list_uid:dr391"
+          enabled: true
     quickLinksLayers:
       bwk: cl10034
       landbouw: cl10033
@@ -638,6 +645,11 @@ environments:
   inbo_prod:
     assets:
       bundle: true
+    lists:
+      areaReportSpeciesLists:
+        soortenbesluit:
+          query: "species_list_uid:dr542"
+          enabled: true
     quickLinksLayers:
       bwk: cl10265
       landbouw: cl10016
