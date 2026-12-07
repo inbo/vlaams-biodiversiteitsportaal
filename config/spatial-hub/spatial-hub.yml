@@ -232,6 +232,10 @@ lists:
   urlUi: "${common.protocol}://${common.domain}/lists"
   # Max time to wait for a newly created list to be ingested (ms)
   ingestTimeoutMs: 120000
+  # Apply to species-list previews and CSV downloads in the area report.
+  areaReportSpeciesListColumns:
+    first: ["Vernacular Name"]
+    exclude: ["Genus"]
   # Rows in the area report, keyed by id; 'name' is the display name (and the spatial-hub
   # messages key, so it can be translated). Merged with spatial-hub's defaults by id; invasive
   # and threatened are spelled out here anyway so the full set is visible in one place. The
