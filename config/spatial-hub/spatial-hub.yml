@@ -223,6 +223,12 @@ userdetails:
 layersService:
   url: "${common.protocol}://${common.domain}/spatial-service"
 
+areaReport:
+  hiddenItems:
+    - expertDistributions
+    - checklistAreas
+    - checklistSpeciesDistributions
+
 lists:
   # New species-lists service. version must be an integer: spatial-hub compares it with `== 1` / `== 2`.
   version: 2
