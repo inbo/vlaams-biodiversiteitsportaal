@@ -255,6 +255,7 @@ lists:
     threatened:
       name: "Threatened Species"
       url: "/ws/speciesList/?isThreatened=eq:true&isAuthoritative=eq:true"
+      link: "/lists/?sort=relevance&filters=isAuthoritative:true,isThreatened:true"
       defaultSelected: true
     # The Soortenbesluit list has a different id in each environment: its query is set per
     # environment under 'environments' below, and the row stays hidden where none is set.
@@ -643,6 +644,7 @@ environments:
       areaReportSpeciesLists:
         soortenbesluit:
           query: "species_list_uid:dr391"
+          link: "/lists/list/6ad62563a4f7643d6f1b6ab1"
           enabled: true
     quickLinksLayers:
       bwk: cl10034
@@ -659,6 +661,7 @@ environments:
       areaReportSpeciesLists:
         soortenbesluit:
           query: "species_list_uid:dr542"
+          link: "/lists/list/6afc4b677272e6535b77e979"
           enabled: true
     quickLinksLayers:
       bwk: cl10265
