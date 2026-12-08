@@ -53,7 +53,7 @@ export async function downloadSpeciesPluginTabAssets({
     outputFolder: string;
     assetsS3RelativePath: string;
     assetsFilepath: string;
-}): Promise<Map<string, string>> {
+}): Promise<Record<string, string>> {
     try {
         const fileHandle = await open(assetsFilepath);
         await fileHandle.close();
@@ -77,14 +77,15 @@ export async function downloadSpeciesPluginTabAssets({
         assetsFilepath + " assets unzipped successfully into " + outputFolder,
     );
 
+    // Rollup inputs: "<folder>/<page>" -> path of the HTML file
+    const directoryName = basename(outputFolder);
     const files = await fs.readdir(outputFolder);
-    return files.reduce((acc, file) => {
-        if (file.endsWith(".html")) {
-            const lastSlash = outputFolder.lastIndexOf("/");
-            const directoryName = outputFolder.substring(lastSlash + 1);
-            const name = `${directoryName}/${basename(file, ".html")}`;
-            acc[name] = outputFolder + "/" + file;
-        }
-        return acc;
-    }, new Map<string, string>());
+    return Object.fromEntries(
+        files
+            .filter((file) => file.endsWith(".html"))
+            .map((file) => [
+                `${directoryName}/${basename(file, ".html")}`,
+                outputFolder + "/" + file,
+            ]),
+    );
 }
