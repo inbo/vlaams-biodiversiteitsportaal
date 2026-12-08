@@ -684,6 +684,8 @@
 
   <!-- Adhoc fields -->
   <dynamicField name="dynamicProperties_*" type="string" docValues="true" indexed="true"/>
+  <!-- Statuses from the species lists configured under conservationLists in the pipelines, one field per list -->
+  <dynamicField name="conservation_*" type="string" docValues="true" indexed="true" multiValued="true"/>
 
   <copyField source="lat_long"         dest="geohash"/>
   <copyField source="lat_long"         dest="location"/>
