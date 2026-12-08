@@ -323,11 +323,8 @@ async function buildTemplates({
         );
     }
 
-    // Static page to check the bundle without an ala-bootstrap5 based service
-    const testPage = handlebars.compile(
-        await fs.readFile(path.resolve(bs5SrcDir, "test.html"), "utf-8"),
-        { strict: true },
-    );
+    // Static pages rendered with the bundle, without an ala-bootstrap5 based
+    // service: a check of the bundle, and the preview of the colour theme
     const testContext = Object.fromEntries(
         Object.entries(rendered).map(([name, html]) => [
             name,
@@ -337,11 +334,19 @@ async function buildTemplates({
             ),
         ]),
     );
-    await fs.writeFile(
-        path.resolve(outDir, "test.html"),
-        testPage(testContext),
-    );
+    for (const page of STATIC_PAGES) {
+        const template = handlebars.compile(
+            await fs.readFile(path.resolve(bs5SrcDir, page), "utf-8"),
+            { strict: true },
+        );
+        await fs.writeFile(path.resolve(outDir, page), template(testContext));
+    }
+
+    // The colour theme preview loads the preset switcher of the main build
+    await assertExists(path.resolve(distDir, "js/theme-preview.js"));
 }
+
+const STATIC_PAGES = ["test.html", "colors-preview.html"];
 
 // The head modules (auth, i18n, banner search, monitoring) are framework
 // neutral and shared with the Bootstrap 3 bundle: settings.js is configured

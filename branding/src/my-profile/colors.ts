@@ -23,15 +23,6 @@ const COLOR_LABELS: Record<ThemeColorName, string> = {
     link: "Links",
     "link-hover": "Links onder de muis",
 };
-const PRESET_LABELS: Record<string, string> = {
-    inbo: "INBO (standaard)",
-    forest: "Bos",
-    sea: "Zee",
-    heath: "Heide",
-    colorblind: "Kleurenblindvriendelijk",
-    "high-contrast": "Hoog contrast",
-};
-
 const stored = loadTheme();
 const state: { colors: ThemeColors; preset: string | null } = stored
     ? { colors: stored.colors, preset: stored.preset }
@@ -83,7 +74,7 @@ function renderPresets(container: HTMLElement) {
                     class: "theme-preset-name",
                     "data-i18n": `theme.preset.${preset.id}`,
                 },
-                PRESET_LABELS[preset.id] ?? preset.id,
+                preset.label,
             ),
         );
         button.addEventListener("click", () => {

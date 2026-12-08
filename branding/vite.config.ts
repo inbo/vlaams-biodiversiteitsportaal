@@ -44,6 +44,16 @@ export default {
                     __dirname,
                     "./src/my-profile/colors.html",
                 ),
+                "user-profile-colors-preview": resolve(
+                    __dirname,
+                    "./src/my-profile/colors-preview.html",
+                ),
+                // Preset switcher of the colour theme previews, also loaded by
+                // the Bootstrap 5 preview (bs5-bundle.ts) as /js/theme-preview.js
+                "theme-preview": resolve(
+                    __dirname,
+                    "./src/theme/preview-switcher.ts",
+                ),
                 bootstrap: resolve(__dirname, "./src/portal/bootstrap.scss"),
                 "bootstrap-theme": resolve(
                     __dirname,

@@ -138,5 +138,7 @@
   "theme.preset.sea": "Sea",
   "theme.preset.heath": "Heath",
   "theme.preset.colorblind": "Colour-blind friendly",
-  "theme.preset.high-contrast": "High contrast"
+  "theme.preset.high-contrast": "High contrast",
+  "theme.edit": "Edit colours",
+  "theme.preview-pages": "See the colour scheme on all components:"
 }

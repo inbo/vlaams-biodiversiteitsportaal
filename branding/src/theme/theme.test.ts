@@ -242,3 +242,18 @@ describe("built stylesheets", () => {
         },
     );
 });
+
+describe("theme previews", () => {
+    test.each([
+        ["my-profile/colors-preview.html", /<script type="module"[^>]*src="\/js\/[^"]+\.js"/],
+        ["bs5/colors-preview.html", /<script type="module" src="\/js\/theme-preview\.js"/],
+    ])("%s has the preset switcher", (file, script) => {
+        const html = read(file);
+        expect(html).toContain('id="theme-preview-bar"');
+        expect(html).toMatch(script);
+    });
+
+    test("the Bootstrap 5 preview uses the Bootstrap 5 bundle", () => {
+        expect(read("bs5/colors-preview.html")).toContain('href="/bs5/css/bootstrap.min.css"');
+    });
+});

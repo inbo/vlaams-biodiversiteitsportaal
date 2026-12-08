@@ -29,13 +29,16 @@ export const DEFAULT_COLORS: ThemeColors = {
 export interface ThemePreset {
     /** Also the i18n key suffix: theme.preset.<id> */
     id: string;
+    /** Dutch name, until i18next replaces it */
+    label: string;
     colors: ThemeColors;
 }
 
 export const PRESETS: ThemePreset[] = [
-    { id: "inbo", colors: DEFAULT_COLORS },
+    { id: "inbo", label: "INBO (standaard)", colors: DEFAULT_COLORS },
     {
         id: "forest",
+        label: "Bos",
         colors: {
             primary: "#2e7d32",
             secondary: "#5d4037",
@@ -45,6 +48,7 @@ export const PRESETS: ThemePreset[] = [
     },
     {
         id: "sea",
+        label: "Zee",
         colors: {
             primary: "#00639a",
             secondary: "#00695c",
@@ -54,6 +58,7 @@ export const PRESETS: ThemePreset[] = [
     },
     {
         id: "heath",
+        label: "Heide",
         colors: {
             primary: "#6a3d9a",
             secondary: "#8e3b5e",
@@ -64,6 +69,7 @@ export const PRESETS: ThemePreset[] = [
     {
         // Okabe-Ito colours, distinguishable with colour vision deficiencies
         id: "colorblind",
+        label: "Kleurenblindvriendelijk",
         colors: {
             primary: "#0072b2",
             secondary: "#d55e00",
@@ -73,6 +79,7 @@ export const PRESETS: ThemePreset[] = [
     },
     {
         id: "high-contrast",
+        label: "Hoog contrast",
         colors: {
             primary: "#000000",
             secondary: "#1a1a1a",

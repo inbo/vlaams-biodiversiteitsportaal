@@ -122,5 +122,7 @@
   "theme.preset.sea": "Zee",
   "theme.preset.heath": "Heide",
   "theme.preset.colorblind": "Kleurenblindvriendelijk",
-  "theme.preset.high-contrast": "Hoog contrast"
+  "theme.preset.high-contrast": "Hoog contrast",
+  "theme.edit": "Kleuren aanpassen",
+  "theme.preview-pages": "Bekijk het kleurenschema op alle onderdelen:"
 }
