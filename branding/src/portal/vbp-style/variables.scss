@@ -20,6 +20,20 @@ $inbo-secondary: var(--vbp-secondary);
 $inbo-on-primary: var(--vbp-on-primary);
 $inbo-on-secondary: var(--vbp-on-secondary);
 $inbo-ternary: rgb(132, 56, 96);
+
+// The logo (src/partials/vbp-logo.html): the flower follows the theme, the
+// bird a shade of it (see themeVariables in src/theme/tokens.ts). While
+// hovered the flower takes the secondary colour, with the orange bird and
+// yellow butterfly of the "blue" colourway of the logo.
+@mixin vbp-logo-colors {
+    --logo-body: var(--vbp-logo-body);
+    --logo-base: var(--vbp-logo-base);
+}
+@mixin vbp-logo-hover-colors {
+    --logo-body: var(--vbp-logo-hover-body);
+    --logo-base: #ec7d31;
+    --logo-detail: #fedc00;
+}
 $inbo-quartenary: rgb(194, 196, 68);
 
 $inbo-font-size-base: 14px;

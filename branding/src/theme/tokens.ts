@@ -95,6 +95,9 @@ export interface Rgb {
     b: number;
 }
 
+export const WHITE: Rgb = { r: 255, g: 255, b: 255 };
+export const BLACK: Rgb = { r: 0, g: 0, b: 0 };
+
 export function parseHex(hex: string): Rgb | undefined {
     const match = hex.trim().match(/^#?([0-9a-f]{6}|[0-9a-f]{3})$/i);
     if (!match) {
@@ -136,8 +139,6 @@ export function contrastRatio(a: Rgb, b: Rgb): number {
     return (l1 + 0.05) / (l2 + 0.05);
 }
 
-export const WHITE: Rgb = { r: 255, g: 255, b: 255 };
-export const BLACK: Rgb = { r: 0, g: 0, b: 0 };
 
 /** WCAG AA for normal text, also Bootstrap 5's $min-contrast-ratio */
 export const MIN_CONTRAST = 4.5;
@@ -161,17 +162,37 @@ export function textColorOn(background: Rgb): Rgb {
         : WHITE;
 }
 
+export function mix(a: Rgb, b: Rgb, weightOfA: number): Rgb {
+    const channel = (x: number, y: number) => x * weightOfA + y * (1 - weightOfA);
+    return { r: channel(a.r, b.r), g: channel(a.g, b.g), b: channel(a.b, b.b) };
+}
+
+/**
+ * The bird of the logo, a shade of the flower colour: darker like in the
+ * default logo (#873a62 on #c04684), lighter when the colour is too dark to
+ * see a darker shade on it.
+ */
+export function logoBirdColor(flower: Rgb): Rgb {
+    return luminance(flower) < 0.04 ? mix(flower, WHITE, 0.55) : mix(flower, BLACK, 0.7);
+}
+
 /** The css variables for a set of colours */
 export function themeVariables(colors: ThemeColors): Record<string, string> {
     const variables: Record<string, string> = {};
+    const rgbs = {} as Record<ThemeColorName, Rgb>;
     for (const name of THEME_COLORS) {
         const rgb = parseHex(colors[name]) ?? parseHex(DEFAULT_COLORS[name])!;
+        rgbs[name] = rgb;
         variables[`--vbp-${name}`] = toHex(rgb);
         variables[`--vbp-${name}-rgb`] = `${rgb.r}, ${rgb.g}, ${rgb.b}`;
         if (BACKGROUND_COLORS.includes(name)) {
             variables[`--vbp-on-${name}`] = toHex(textColorOn(rgb));
         }
     }
+    // The logo, see vbp-logo-colors in src/portal/vbp-style/variables.scss
+    variables["--vbp-logo-body"] = toHex(rgbs.primary);
+    variables["--vbp-logo-base"] = toHex(logoBirdColor(rgbs.primary));
+    variables["--vbp-logo-hover-body"] = toHex(rgbs.secondary);
     return variables;
 }
 

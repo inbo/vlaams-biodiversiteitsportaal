@@ -16,4 +16,9 @@
     @include vbp-theme-color("link-hover", $inbo-default-link-hover);
     --vbp-on-primary: #{$inbo-default-on-primary};
     --vbp-on-secondary: #{$inbo-default-on-secondary};
+    // The logo keeps its own colours by default (plum and blue colourways of
+    // the logo), a theme sets them from primary and secondary
+    --vbp-logo-body: #c04684;
+    --vbp-logo-base: #873a62;
+    --vbp-logo-hover-body: #5b7dbf;
 }

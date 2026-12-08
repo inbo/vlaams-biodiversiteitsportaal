@@ -99,15 +99,19 @@
         &:hover {
             color: $inbo-secondary;
 
-            img.vbp-logo {
-                content: url("/images/logo-hover.png");
+            svg.vbp-logo {
+                @include vbp-logo-hover-colors;
             }
         }
 
-        img.vbp-logo {
+        svg.vbp-logo {
             display: inline-block;
             height: 100%;
+            width: auto;
             aspect-ratio: 1/1;
+            // As Bootstrap aligns images (the logo used to be one)
+            vertical-align: middle;
+            @include vbp-logo-colors;
         }
 
         span {

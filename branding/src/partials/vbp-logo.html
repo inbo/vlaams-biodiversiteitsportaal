@@ -1,0 +1,66 @@
+{{!--
+    VBP logo, inlined so its colours can follow the colour theme (an <img> cannot
+    be styled from the page). Copy of src/static/logo.svg of the vbp-branding
+    repository (StefanVanDyck/vbp-branding, 125147c), which the React front ends
+    (species lists) use; only the role and aria-label are added. Its colours are
+    css variables (--logo-*), set from the theme by the vbp-logo-colors mixins
+    in vbp-style/variables.scss.
+--}}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="203.25 30.38 71.43 71.73" class="vbp-logo" role="img" aria-label="Vlaams Biodiversiteitsportaal logo">
+<style>
+.vbp-logo {
+  --logo-base: #872e62;
+  --logo-eye: #ffffff;
+  --logo-body: #c04684;
+  --logo-detail: #ffffff;
+}
+.vbp-logo .logo-base { fill: var(--logo-base); }
+.vbp-logo .logo-eye { fill: var(--logo-eye); }
+.vbp-logo .logo-body { fill: var(--logo-body); }
+.vbp-logo .logo-detail { fill: var(--logo-detail); stroke: var(--logo-detail); }
+.vbp-logo g { transition: fill 200ms, stroke 200ms; }
+
+/* Colourways from vbp-logo.ai. Apply on the root svg element, e.g. class="vbp-logo cyan".
+   Add class="hover-cyan" to swap to that colourway while the logo or an enclosing .vbp-logo-hoverzone is hovered. */
+.vbp-logo.plum, .vbp-logo-hoverzone:hover .vbp-logo.hover-plum, .vbp-logo.hover-plum:hover       { --logo-base:#873a62; --logo-body:#c04684; --logo-detail:#ffffff; }
+.vbp-logo.mauve, .vbp-logo-hoverzone:hover .vbp-logo.hover-mauve, .vbp-logo.hover-mauve:hover      { --logo-base:#873a62; --logo-body:#a17a94; --logo-detail:#ffffff; }
+.vbp-logo.lime, .vbp-logo-hoverzone:hover .vbp-logo.hover-lime, .vbp-logo.hover-lime:hover       { --logo-base:#c04684; --logo-body:#c2c442; --logo-detail:#ffffff; }
+.vbp-logo.slate-pink, .vbp-logo-hoverzone:hover .vbp-logo.hover-slate-pink, .vbp-logo.hover-slate-pink:hover { --logo-base:#577483; --logo-body:#c04684; --logo-detail:#e0e9ed; }
+.vbp-logo.cyan, .vbp-logo-hoverzone:hover .vbp-logo.hover-cyan, .vbp-logo.hover-cyan:hover       { --logo-base:#834838; --logo-body:#0fbbd6; --logo-detail:#fee800; }
+.vbp-logo.slate-cyan, .vbp-logo-hoverzone:hover .vbp-logo.hover-slate-cyan, .vbp-logo.hover-slate-cyan:hover { --logo-base:#587583; --logo-body:#0fbbd6; --logo-detail:#fee800; }
+.vbp-logo.olive, .vbp-logo-hoverzone:hover .vbp-logo.hover-olive, .vbp-logo.hover-olive:hover      { --logo-base:#834838; --logo-body:#68933e; --logo-detail:#ffec95; }
+.vbp-logo.orange, .vbp-logo-hoverzone:hover .vbp-logo.hover-orange, .vbp-logo.hover-orange:hover     { --logo-base:#ec7d31; --logo-body:#82a53c; --logo-detail:#fee000; }
+.vbp-logo.blue, .vbp-logo-hoverzone:hover .vbp-logo.hover-blue, .vbp-logo.hover-blue:hover       { --logo-base:#ec7d31; --logo-body:#5b7dbf; --logo-detail:#fedc00; }
+.vbp-logo.taupe, .vbp-logo-hoverzone:hover .vbp-logo.hover-taupe, .vbp-logo.hover-taupe:hover      { --logo-base:#ee8b46; --logo-body:#937964; --logo-detail:#fedc00; }
+.vbp-logo.moss, .vbp-logo-hoverzone:hover .vbp-logo.hover-moss, .vbp-logo.hover-moss:hover       { --logo-base:#9fbd3b; --logo-body:#937964; --logo-detail:#fedc00; }
+.vbp-logo.mint, .vbp-logo-hoverzone:hover .vbp-logo.hover-mint, .vbp-logo.hover-mint:hover       { --logo-base:#e48d24; --logo-body:#55bf99; --logo-detail:#fee000; }
+</style>
+<g>
+<g class="logo-base" fill="#873a62">
+<path d="M 240.351562 68.855469 C 239.628906 68.089844 238.699219 67.980469 237.523438 65.046875 C 234.300781 57.003906 229.214844 44.078125 221.296875 44.078125 L 220.359375 44.078125 C 217.542969 44.078125 215.222656 47.085938 214.777344 49.753906 L 210.238281 52.667969 L 215.027344 54.445312 C 215.027344 54.445312 215.074219 58.246094 215.371094 66.390625 L 235.597656 66.390625 Z M 240.351562 68.855469 "/>
+</g>
+<g class="logo-eye" fill="#ffffff">
+<path d="M 220.359375 47.382812 C 221.667969 47.382812 222.726562 48.445312 222.726562 49.753906 C 222.726562 51.0625 221.667969 52.121094 220.359375 52.121094 C 219.050781 52.121094 217.988281 51.0625 217.988281 49.753906 C 217.988281 48.445312 219.050781 47.382812 220.359375 47.382812 "/>
+</g>
+<g class="logo-base" fill="#873a62">
+<path d="M 220.359375 48.570312 C 221.011719 48.570312 221.542969 49.097656 221.542969 49.753906 C 221.542969 50.410156 221.011719 50.9375 220.359375 50.9375 C 219.703125 50.9375 219.171875 50.410156 219.171875 49.753906 C 219.171875 49.097656 219.703125 48.570312 220.359375 48.570312 "/>
+</g>
+<g class="logo-body" fill="#c04684">
+<path d="M 240.351562 70.339844 C 240.351562 70.339844 233.632812 63.726562 233.285156 46.960938 C 233.171875 41.394531 235.652344 30.398438 243.246094 30.378906 C 250.109375 30.359375 254.382812 43.929688 253.085938 50.890625 C 250.265625 66.019531 240.351562 70.339844 240.351562 70.339844 "/>
+<path d="M 240.507812 66.390625 L 233.636719 63.726562 C 233.636719 63.726562 227.921875 60.058594 218.773438 60.207031 C 209.625 60.351562 203.25 63.125 203.25 67.921875 C 203.25 72.71875 210.242188 75.808594 218.773438 75.5 C 238.261719 74.796875 240.507812 66.390625 240.507812 66.390625 "/>
+<path d="M 220.9375 101.347656 C 223.730469 104.246094 232.035156 98.628906 236.34375 88.550781 C 240.652344 78.476562 242.917969 66.390625 242.917969 66.390625 C 242.917969 66.390625 227.109375 73.144531 221.863281 84.25 C 219.492188 89.476562 217.125 97.382812 220.9375 101.347656 "/>
+<path d="M 244.050781 68.191406 C 244.050781 68.191406 256.921875 76.5 260.414062 81.335938 C 264.769531 87.367188 265.617188 97.339844 261.535156 99.019531 C 257.769531 100.570312 248.941406 96.5625 245.6875 88.636719 C 242.429688 80.707031 239.871094 71.671875 241.960938 69.929688 Z M 244.050781 68.191406 "/>
+<path d="M 237.15625 67.40625 C 237.15625 67.40625 251.355469 73.269531 260.300781 70.453125 C 269.246094 67.640625 275.757812 62.183594 274.523438 55.78125 C 273.289062 49.378906 258.800781 50.304688 254.933594 52.746094 C 250.542969 55.519531 238.847656 65.792969 238.847656 65.792969 Z M 237.15625 67.40625 "/>
+</g>
+<g class="logo-detail" fill="#ffffff" stroke="#ffffff">
+<path stroke-width="0.567" d="M -0.000159825 0.00175885 C 3.59405 2.876345 8.314628 -6.940268 7.133506 -5.364134 " transform="matrix(0.998785, 0, 0, -0.998785, 227.480628, 59.458788)"/>
+<path d="M 237.15625 67.804688 C 237.15625 67.804688 237.085938 67.550781 237.171875 66.449219 C 237.425781 63.65625 238.144531 56.203125 240.390625 49.8125 C 241.828125 45.746094 243.988281 44.644531 245.386719 44.5625 C 245.386719 44.5625 247.800781 44.136719 250.042969 47.820312 C 252.835938 52.308594 250.042969 60.140625 246.613281 62.257812 C 246.488281 62.34375 246.359375 62.429688 246.230469 62.511719 C 243.058594 64.417969 242.140625 63.195312 240.195312 65.3125 C 238.667969 66.921875 238.5 67.726562 238.542969 68.0625 Z M 237.15625 67.804688 "/>
+<path d="M 237.59375 67.804688 C 237.59375 67.804688 236.28125 64.417969 235.898438 56.585938 C 235.519531 48.710938 238.652344 41.640625 241.402344 40.835938 C 244.15625 40.03125 245.765625 44.898438 245.765625 44.898438 C 246.992188 50.234375 242.546875 49.894531 239.921875 57.304688 L 237.632812 67.804688 Z M 237.59375 67.804688 "/>
+<path d="M 238.371094 67.785156 C 239.003906 68.207031 239.152344 68.523438 241.355469 69 C 242.273438 69.125 243.246094 69.394531 243.246094 70.25 C 243.246094 70.773438 242.527344 71.179688 241.628906 71.339844 C 240.761719 71.496094 238.625 71.765625 236.507812 70.324219 C 234.476562 68.800781 233.964844 66.683594 233.925781 65.796875 C 233.882812 64.90625 234.558594 64.1875 235.40625 64.144531 C 236.253906 64.101562 237.015625 64.777344 237.058594 65.625 C 237.058594 66.515625 237.734375 67.320312 238.328125 67.742188 Z M 238.371094 67.785156 "/>
+<path d="M 237.15625 67.40625 C 237.15625 67.40625 239.585938 53.859375 251.226562 58.980469 C 262.871094 64.105469 255.082031 67.109375 252.285156 67.828125 C 246.742188 69.183594 237.367188 67.960938 237.15625 67.40625 "/>
+<path stroke-width="0.567" d="M 0.00108805 0.000436613 C 4.361854 3.383452 8.534892 -8.204843 8.886882 -8.693718 " transform="matrix(0.998785, 0, 0, -0.998785, 226.963757, 56.305124)"/>
+<path d="M 227.761719 58.46875 C 228.183594 58.425781 228.558594 58.75 228.601562 59.191406 C 228.648438 59.632812 228.34375 60.023438 227.925781 60.066406 C 227.507812 60.109375 227.132812 59.785156 227.085938 59.34375 C 227.042969 58.902344 227.34375 58.511719 227.761719 58.46875 "/>
+<path d="M 226.882812 55.304688 C 227.300781 55.265625 227.675781 55.589844 227.722656 56.03125 C 227.765625 56.472656 227.464844 56.863281 227.046875 56.90625 C 226.625 56.949219 226.25 56.625 226.207031 56.183594 C 226.160156 55.742188 226.464844 55.347656 226.882812 55.304688 "/>
+</g>
+</g>
+</svg>

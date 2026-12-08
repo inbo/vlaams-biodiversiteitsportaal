@@ -25,6 +25,7 @@ import {
     textColorOn,
     themeVariables,
     WHITE,
+    logoBirdColor,
 } from "./tokens";
 
 const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -255,5 +256,34 @@ describe("theme previews", () => {
 
     test("the Bootstrap 5 preview uses the Bootstrap 5 bundle", () => {
         expect(read("bs5/colors-preview.html")).toContain('href="/bs5/css/bootstrap.min.css"');
+    });
+});
+
+describe("logo", () => {
+    test.each(["banner.html", "bs5/banner.html", "bs5/banner.mustache"])(
+        "%s inlines the svg logo, so it can follow the theme",
+        (file) => {
+            const banner = read(file);
+            expect(banner).toMatch(/<svg[^>]*class="vbp-logo"/);
+            expect(banner).toContain('class="logo-body"');
+            expect(banner).not.toContain("logo.png");
+        },
+    );
+
+    test("a theme sets the logo colours", () => {
+        const variables = themeVariables(PRESETS.find((p) => p.id === "forest")!.colors);
+        expect(variables["--vbp-logo-body"]).toBe("#2e7d32");
+        expect(variables["--vbp-logo-hover-body"]).toBe("#5d4037");
+        expect(variables["--vbp-logo-base"]).not.toBe(variables["--vbp-logo-body"]);
+    });
+
+    test("the bird stands out on a very dark flower", () => {
+        const black = { r: 0, g: 0, b: 0 };
+        expect(contrastRatio(logoBirdColor(black), black)).toBeGreaterThan(MIN_CONTRAST_LARGE);
+    });
+
+    test("the default theme keeps the logo colours", () => {
+        expect(read("css/aws-rum.min.css")).toMatch(/--vbp-logo-body:\s*#c04684/i);
+        expect(read("bs5/css/vbp.min.css")).toMatch(/--vbp-logo-body:\s*#c04684/i);
     });
 });
