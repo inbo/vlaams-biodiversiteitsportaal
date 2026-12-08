@@ -60,9 +60,15 @@ export async function downloadSpeciesPluginTabAssets({
     } catch (e) {
         console.log(assetsFilepath + " not found, downloading...");
 
-        const response = await fetch(
-            "https://build.natuurdata.dev.inbo.be/" + assetsS3RelativePath,
-        );
+        const url = "https://build.natuurdata.dev.inbo.be/" + assetsS3RelativePath;
+        const response = await fetch(url);
+        // Fail here with the HTTP status. An error page saved as the zip would be
+        // kept as the cached archive and fail later as an unclear unzip error.
+        if (!response.ok) {
+            throw new Error(
+                `Could not download ${url}: HTTP ${response.status} ${response.statusText}`,
+            );
+        }
         const buffer = Buffer.from(await response.arrayBuffer());
         await fs.writeFile(assetsFilepath, buffer);
         console.log(
