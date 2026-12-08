@@ -1,0 +1,19 @@
+// Defaults of the theme css variables, see src/theme/tokens.ts.
+// A theme chosen by the user overrides them on the html element (inline style).
+@use "sass:color";
+
+@mixin vbp-theme-color($name, $value) {
+    --vbp-#{$name}: #{$value};
+    --vbp-#{$name}-rgb: #{color.channel($value, "red", $space: rgb)},
+        #{color.channel($value, "green", $space: rgb)},
+        #{color.channel($value, "blue", $space: rgb)};
+}
+
+:root {
+    @include vbp-theme-color("primary", $inbo-default-primary);
+    @include vbp-theme-color("secondary", $inbo-default-secondary);
+    @include vbp-theme-color("link", $inbo-default-link);
+    @include vbp-theme-color("link-hover", $inbo-default-link-hover);
+    --vbp-on-primary: #{$inbo-default-on-primary};
+    --vbp-on-secondary: #{$inbo-default-on-secondary};
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="nl">
+    <head>
+        <meta name="description" content="Vlaams Biodiversiteitsportaal" />
+        <meta name="author" content="Instituut voor Natuur- en Bosonderzoek" />
+
+        <title>Kleurenschema - Vlaams Biodiversiteitsportaal</title>
+
+        <!-- Loaded by grails pages automatically  -->
+        <link
+            rel="stylesheet"
+            href="{{ resolve-from-root 'portal/bootstrap.scss' }}"
+        />
+
+        <link
+            rel="stylesheet"
+            href="{{ resolve-from-root 'portal/font-awesome.scss' }}"
+        />
+
+        <link
+            rel="stylesheet"
+            href="{{ resolve-from-root 'my-profile/colors.scss' }}"
+        />
+
+        <script type="text/javascript" src="/js/jquery.min.js"></script>
+
+        <script type="text/javascript" src="/js/bootstrap.min.js"></script>
+
+        {{> head }}
+
+        <script
+            type="module"
+            src="{{ resolve-from-root 'my-profile/colors.ts' }}"
+        ></script>
+    </head>
+
+    <body>
+        {{> banner }}
+
+        <div id="theme-page" class="container">
+            <ol class="breadcrumb">
+                <li>
+                    <a href="/my-profile.html" data-i18n="nav.myprofile"
+                        >Jouw profiel</a
+                    >
+                </li>
+                <li class="active" data-i18n="theme.title">Kleurenschema</li>
+            </ol>
+
+            <h1 data-i18n="theme.title">Kleurenschema</h1>
+            <p class="lead" data-i18n="theme.intro">
+                Kies de kleuren van het portaal. Je keuze wordt bewaard in deze
+                browser en geldt voor alle pagina's van het VBP.
+            </p>
+
+            <section class="theme-section">
+                <h2 id="theme-presets-label" data-i18n="theme.presets">Kant-en-klare kleurenschema's</h2>
+                <div
+                    id="theme-presets"
+                    class="theme-presets"
+                    role="radiogroup"
+                    aria-labelledby="theme-presets-label"
+                ></div>
+            </section>
+
+            <section class="theme-section">
+                <h2 data-i18n="theme.custom">Eigen kleuren</h2>
+                <p data-i18n="theme.custom-description">
+                    Pas de kleuren afzonderlijk aan, vertrekkend van het gekozen
+                    kleurenschema.
+                </p>
+                <div id="theme-colors" class="theme-colors"></div>
+                <p>
+                    <button
+                        id="theme-reset"
+                        type="button"
+                        class="btn btn-default"
+                    >
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span data-i18n="theme.reset"
+                            >Standaardkleuren herstellen</span
+                        >
+                    </button>
+                    <span role="status">
+                        <span
+                            id="theme-saved"
+                            class="theme-saved text-muted hidden"
+                            data-i18n="theme.saved"
+                            >Opgeslagen</span
+                        >
+                    </span>
+                </p>
+            </section>
+
+            <section class="theme-section">
+                <h2 data-i18n="theme.preview">Voorbeeld</h2>
+                <div class="theme-preview panel panel-primary">
+                    <div class="panel-heading" data-i18n="theme.preview-panel">
+                        Paneel
+                    </div>
+                    <div class="panel-body">
+                        <p>
+                            <span data-i18n="theme.preview-text"
+                                >Tekst met een</span
+                            >
+                            <a href="#" data-i18n="theme.preview-link">link</a>.
+                            <span class="label label-primary">Label</span>
+                            <span class="badge">42</span>
+                        </p>
+                        <p>
+                            <button type="button" class="btn btn-primary">
+                                Primary
+                            </button>
+                            <button type="button" class="btn btn-info">
+                                Secondary
+                            </button>
+                            <button type="button" class="btn btn-default">
+                                Default
+                            </button>
+                            <button type="button" class="btn btn-link">
+                                Link
+                            </button>
+                        </p>
+                        <ul class="nav nav-pills">
+                            <li class="active"><a href="#">Actief</a></li>
+                            <li><a href="#">Tab</a></li>
+                        </ul>
+                        <nav>
+                            <ul class="pagination">
+                                <li><a href="#">1</a></li>
+                                <li class="active"><a href="#">2</a></li>
+                                <li><a href="#">3</a></li>
+                            </ul>
+                        </nav>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 60%">
+                                60%
+                            </div>
+                        </div>
+                        <div class="list-group">
+                            <a href="#" class="list-group-item active"
+                                >Actief item</a
+                            >
+                            <a href="#" class="list-group-item">Item</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        {{> footer }}
+    </body>
+</html>

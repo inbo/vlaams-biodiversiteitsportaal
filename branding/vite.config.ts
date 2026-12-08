@@ -16,6 +16,8 @@ import {
     generateRecentPostsJson,
 } from "./template-news";
 import { buildBootstrap5Bundle } from "./bs5-bundle";
+import { compileThemed } from "./theme-bridge";
+import { BOOTSTRAP3_THEME_COLORS } from "./theme-colors";
 
 const replacements = {
     loginStatus: "login-status-dependent",
@@ -38,6 +40,10 @@ export default {
                 footer: resolve(__dirname, "./src/footer.html"),
                 settings: resolve(__dirname, "./src/settings.ts"),
                 "user-profile": resolve(__dirname, "./src/my-profile.html"),
+                "user-profile-colors": resolve(
+                    __dirname,
+                    "./src/my-profile/colors.html",
+                ),
                 bootstrap: resolve(__dirname, "./src/portal/bootstrap.scss"),
                 "bootstrap-theme": resolve(
                     __dirname,
@@ -134,6 +140,29 @@ export default {
         },
     },
     plugins: [
+        // Bootstrap 3 following the theme colours: compiled by theme-bridge.ts,
+        // vite gets the resulting css (which is valid scss) as the source of
+        // the module
+        {
+            name: "vbp-themed-bootstrap",
+            enforce: "pre",
+            async load(id: string) {
+                const entry = resolve(__dirname, "src/portal/bootstrap.scss");
+                if (id.split("?")[0] !== entry) {
+                    return null;
+                }
+                const { css, themed, fixed } = await compileThemed({
+                    entry,
+                    colors: BOOTSTRAP3_THEME_COLORS,
+                    loadPaths: [resolve(__dirname, "node_modules")],
+                });
+                // console is imported from node:inspector in this file
+                globalThis.console.log(
+                    `Bootstrap 3 theming: ${themed} declarations follow the theme, ${fixed.length} keep the default colour`,
+                );
+                return css;
+            },
+        },
         {
             name: "generate-openapi-clients",
             apply: "build",

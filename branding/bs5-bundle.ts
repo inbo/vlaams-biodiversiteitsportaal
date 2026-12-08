@@ -2,6 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import Handlebars from "handlebars";
 import * as sass from "sass-embedded";
+import { compileThemed } from "./theme-bridge";
+import { BOOTSTRAP5_THEME_COLORS } from "./theme-colors";
 
 /**
  * Builds the Bootstrap 5 header/footer bundle used by services running the
@@ -141,8 +143,9 @@ async function buildStyles({
 
     const alaStyles = path.resolve(srcDir, "portal/ala/ala-styles.css");
     const stylesheets: Record<string, string> = {
-        "bootstrap.min.css": await compile(
+        "bootstrap.min.css": await compileThemedBootstrap5(
             path.resolve(bs5SrcDir, "scss/bootstrap.scss"),
+            nodeModulesDir,
         ),
         "font-awesome.min.css": await compile(
             path.resolve(bs5SrcDir, "scss/font-awesome.scss"),
@@ -160,6 +163,32 @@ async function buildStyles({
         await fs.writeFile(path.resolve(outDir, "css", name), css);
     }
 }
+
+// Bootstrap 5 following the theme colours, see theme-bridge.ts
+async function compileThemedBootstrap5(
+    entry: string,
+    nodeModulesDir: string,
+): Promise<string> {
+    const { css, themed, fixed } = await compileThemed({
+        entry,
+        colors: BOOTSTRAP5_THEME_COLORS,
+        loadPaths: [nodeModulesDir],
+        style: "compressed",
+        allowFixed: BOOTSTRAP5_FIXED,
+    });
+    console.log(
+        `Bootstrap 5 theming: ${themed} declarations follow the theme, ${fixed.length} keep the default colour`,
+    );
+    return css;
+}
+
+// Declarations that keep the default colour, as they cannot be expressed in
+// css: rgb triplets of derived colours (Bootstrap 5 composes them as
+// rgba(var(--x-rgb), alpha)) and colours inside data urls (svg icons)
+export const BOOTSTRAP5_FIXED = [
+    /\{ --bs-[a-z-]+-rgb \}$/,
+    /\{ --bs-(form-switch-bg|form-check-bg-image|accordion-btn(-active)?-icon) \}$/,
+];
 
 // The shared stylesheets reference images relative to their own location
 // (src/assets), vite emits those to /images in the main bundle.

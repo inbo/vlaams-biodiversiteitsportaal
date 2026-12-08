@@ -1,6 +1,7 @@
 // VBP styles for the Bootstrap 5 bundle, counterpart of
 // ../../portal/vbp-style/vbp.scss
 @import "./variables";
+@import "../../portal/vbp-style/theme-tokens";
 
 // The digitaal vlaanderen footer, with its rem sizes converted to px (see
 // bs5-bundle.ts). It has to come first, like in the Bootstrap 3 bundle where

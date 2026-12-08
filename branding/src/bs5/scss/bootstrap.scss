@@ -1,9 +1,15 @@
 // Bootstrap 5 with the VBP house style, counterpart of ../../portal/bootstrap.scss
 @import "./variables";
 
-$primary: $inbo-primary;
+// Built with the default theme colours and made to follow the theme css
+// variables by theme-bridge.ts (see bs5-bundle.ts), so use the
+// $inbo-default-* colours here.
+$primary: $inbo-default-primary;
 $success: #28a745;
-$info: $inbo-secondary;
+$info: $inbo-default-secondary;
+// Text on active components (nav pills, list group, dropdown, pagination),
+// so it can follow the theme (see theme-bridge.ts)
+$component-active-color: $inbo-default-on-primary;
 $warning: #ffc107;
 $danger: #dc3545;
 
@@ -16,9 +22,11 @@ $font-family-sans-serif: $inbo-font-sans;
 $font-family-monospace: $inbo-font-mono;
 $font-family-base: $inbo-font-base;
 
-$link-color: $inbo-link-color;
+$link-color: $inbo-default-link;
 $link-decoration: none;
-$link-hover-color: $inbo-link-hover-color;
+$link-hover-color: $inbo-default-link-hover;
 $link-hover-decoration: $inbo-link-hover-decoration;
 
 @import "bootstrap/scss/bootstrap";
+
+@import "../../portal/vbp-style/theme-tokens";

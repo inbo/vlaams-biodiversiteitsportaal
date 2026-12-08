@@ -13,7 +13,7 @@
 
 .filter-buttons h2 a:hover {
     box-shadow: none;
-    color: rgb(53, 97, 150);
+    color: var(--vbp-secondary, rgb(53, 97, 150));
 }
 
 /* Remove collection category images */

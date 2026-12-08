@@ -26,6 +26,7 @@
         "markdown-it": "^15.0.3",
         "markdown-it-front-matter": "^0.2.4",
         "mustache": "^4.2.0",
+        "postcss": "^8.5.34",
         "sass-embedded": "^1.108.2",
         "ts-node": "^10.9.2",
         "typescript": "~5.7.2",

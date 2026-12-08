@@ -1,0 +1,37 @@
+<!-- Colour theme chosen on /my-profile/colors.html, applied before the page renders (see src/theme/theme.ts) -->
+<script>
+    (function () {
+        var KEY = "vbp-theme";
+        function apply(value) {
+            var style = document.documentElement.style;
+            for (var i = style.length - 1; i >= 0; i--) {
+                if (style[i].indexOf("--vbp-") === 0) {
+                    style.removeProperty(style[i]);
+                }
+            }
+            try {
+                var theme = JSON.parse(value || "null");
+                if (theme && theme.version === 1 && theme.variables) {
+                    for (var name in theme.variables) {
+                        if (name.indexOf("--vbp-") === 0) {
+                            style.setProperty(name, String(theme.variables[name]));
+                        }
+                    }
+                }
+            } catch (e) {
+                // Unreadable theme, keep the defaults
+            }
+        }
+        try {
+            apply(localStorage.getItem(KEY));
+        } catch (e) {
+            // Storage disabled
+        }
+        // Follow changes made in another tab
+        window.addEventListener("storage", function (event) {
+            if (event.key === KEY || event.key === null) {
+                apply(event.newValue);
+            }
+        });
+    })();
+</script>

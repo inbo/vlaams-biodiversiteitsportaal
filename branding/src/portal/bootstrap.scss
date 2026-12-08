@@ -2,10 +2,13 @@
 
 @import "./vbp-style/variables.scss";
 
-$brand-primary: $inbo-primary;
+// Built with the default theme colours and made to follow the theme css
+// variables by theme-bridge.ts (see the vbp-themed-bootstrap plugin in
+// vite.config.ts), so use the $inbo-default-* colours here.
+$brand-primary: $inbo-default-primary;
 $brand-primary-dark: $inbo-ternary;
 $brand-success: #28a745;
-$brand-info: rgb(53, 97, 150);
+$brand-info: $inbo-default-secondary;
 $brand-warning: #ffc107;
 $brand-danger: #dc3545;
 $brand-default: #fff;
@@ -18,10 +21,23 @@ $font-family-base: $inbo-font-base;
 
 // $text-color: $gray-dark;
 
-$link-color: $inbo-link-color;
-$link-hover-color: $inbo-link-hover-color;
+$link-color: $inbo-default-link;
+$link-hover-color: $inbo-default-link-hover;
+
+// Text on the theme colours. Bootstrap 3 uses white everywhere, a separate
+// variable lets theme-bridge.ts find them.
+$btn-primary-color: $inbo-default-on-primary;
+$btn-info-color: $inbo-default-on-secondary;
+$panel-primary-text: $inbo-default-on-primary;
+$pagination-active-color: $inbo-default-on-primary;
+$nav-pills-active-link-hover-color: $inbo-default-on-primary;
+$dropdown-link-active-color: $inbo-default-on-primary;
+$list-group-active-color: $inbo-default-on-primary;
 $link-hover-decoration: $inbo-link-hover-decoration;
 
-$icon-font-path: "bootstrap-sass/assets/fonts/bootstrap/";
+// Relative to this file: theme-bridge.ts compiles it, vite only resolves the urls
+$icon-font-path: "../../node_modules/bootstrap-sass/assets/fonts/bootstrap/";
 
 @import "bootstrap-sass/assets/stylesheets/bootstrap";
+
+@import "./vbp-style/theme-tokens";
