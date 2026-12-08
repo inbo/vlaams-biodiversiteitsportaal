@@ -15,6 +15,7 @@
     },
     "devDependencies": {
         "@hey-api/openapi-ts": "^0.97.0",
+        "@resvg/resvg-js": "^2.6.2",
         "@types/decompress": "^4.2.7",
         "@types/lodash": "^4.17.27",
         "@types/mustache": "^4.2.6",

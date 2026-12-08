@@ -18,6 +18,7 @@ import {
 import { buildBootstrap5Bundle } from "./bs5-bundle";
 import { compileThemed } from "./theme-bridge";
 import { BOOTSTRAP3_THEME_COLORS } from "./theme-colors";
+import { bannerLogo, vbpFaviconPlugin } from "./vbp-logo";
 
 const replacements = {
     loginStatus: "login-status-dependent",
@@ -173,6 +174,8 @@ export default {
                 return css;
             },
         },
+        // /favicon.ico and /favicon.svg rendered from the logo, see vbp-logo.ts
+        vbpFaviconPlugin(),
         {
             name: "generate-openapi-clients",
             apply: "build",
@@ -266,6 +269,8 @@ export default {
                         return "/" + filePath;
                     },
                 );
+                // The logo comes from @inbo/vbp-branding, see vbp-logo.ts
+                Handlebars.registerPartial("vbp-logo", await bannerLogo());
                 const validExts = new Set([".html", ".hbs"]);
                 const partialDirs = [
                     resolve(__dirname, "src/partials"),

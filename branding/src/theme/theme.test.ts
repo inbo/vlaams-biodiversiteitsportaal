@@ -287,3 +287,32 @@ describe("logo", () => {
         expect(read("bs5/css/vbp.min.css")).toMatch(/--vbp-logo-body:\s*#c04684/i);
     });
 });
+
+describe("favicon", () => {
+    test("favicon.ico is rendered from the logo at several sizes", () => {
+        const ico = readFileSync(resolve(distDir, "favicon.ico"));
+        expect(ico.readUInt16LE(2)).toBe(1); // icon
+        const count = ico.readUInt16LE(4);
+        const sizes = Array.from({ length: count }, (_, i) => ico.readUInt8(6 + 16 * i) || 256);
+        expect(sizes).toEqual([16, 32, 48, 256]);
+        for (let i = 0; i < count; i++) {
+            const offset = ico.readUInt32LE(6 + 16 * i + 12);
+            // PNG signature
+            expect(ico.subarray(offset, offset + 4).toString("latin1")).toBe("\x89PNG");
+        }
+    });
+
+    test("favicon.svg is the logo with its own colours", () => {
+        const svg = read("favicon.svg");
+        expect(svg).toMatch(/^<svg/);
+        expect(svg).not.toContain("<style>");
+        expect(svg).not.toContain("var(");
+        expect(svg).toContain('fill="#c04684"');
+    });
+
+    test.each(["head.html", "bs5/head.html"])("%s links both favicons", (file) => {
+        const head = read(file);
+        expect(head).toContain('href="/favicon.ico"');
+        expect(head).toContain('href="/favicon.svg" type="image/svg+xml"');
+    });
+});

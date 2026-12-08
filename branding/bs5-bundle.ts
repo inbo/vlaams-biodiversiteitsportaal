@@ -4,6 +4,7 @@ import Handlebars from "handlebars";
 import * as sass from "sass-embedded";
 import { compileThemed } from "./theme-bridge";
 import { BOOTSTRAP5_THEME_COLORS } from "./theme-colors";
+import { bannerLogo } from "./vbp-logo";
 
 /**
  * Builds the Bootstrap 5 header/footer bundle used by services running the
@@ -283,6 +284,9 @@ async function buildTemplates({
             );
         }
     }
+
+    // The logo comes from @inbo/vbp-branding, see vbp-logo.ts
+    handlebars.registerPartial("vbp-logo", await bannerLogo());
 
     const context = {
         // Bootstrap 5 data attributes are prefixed: data-bs-toggle
