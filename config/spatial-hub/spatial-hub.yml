@@ -223,6 +223,12 @@ userdetails:
 layersService:
   url: "${common.protocol}://${common.domain}/spatial-service"
 
+areaReport:
+  hiddenItems:
+    - expertDistributions
+    - checklistAreas
+    - checklistSpeciesDistributions
+
 lists:
   # New species-lists service. version must be an integer: spatial-hub compares it with `== 1` / `== 2`.
   version: 2
@@ -232,6 +238,10 @@ lists:
   urlUi: "${common.protocol}://${common.domain}/lists"
   # Max time to wait for a newly created list to be ingested (ms)
   ingestTimeoutMs: 120000
+  # Apply to species-list previews and CSV downloads in the area report.
+  areaReportSpeciesListColumns:
+    first: ["Vernacular Name"]
+    exclude: ["Genus"]
   # Rows in the area report, keyed by id; 'name' is the display name (and the spatial-hub
   # messages key, so it can be translated). Merged with spatial-hub's defaults by id; invasive
   # and threatened are spelled out here anyway so the full set is visible in one place. The
@@ -245,6 +255,7 @@ lists:
     threatened:
       name: "Threatened Species"
       url: "/ws/speciesList/?isThreatened=eq:true&isAuthoritative=eq:true"
+      link: "/lists/?sort=relevance&filters=isAuthoritative:true,isThreatened:true"
       defaultSelected: true
     # The Soortenbesluit list has a different id in each environment: its query is set per
     # environment under 'environments' below, and the row stays hidden where none is set.
@@ -633,6 +644,7 @@ environments:
       areaReportSpeciesLists:
         soortenbesluit:
           query: "species_list_uid:dr391"
+          link: "/lists/list/6ad62563a4f7643d6f1b6ab1"
           enabled: true
     quickLinksLayers:
       bwk: cl10034
@@ -649,6 +661,7 @@ environments:
       areaReportSpeciesLists:
         soortenbesluit:
           query: "species_list_uid:dr542"
+          link: "/lists/list/6afc4b677272e6535b77e979"
           enabled: true
     quickLinksLayers:
       bwk: cl10265
