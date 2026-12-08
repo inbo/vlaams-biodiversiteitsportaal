@@ -15,12 +15,11 @@
     },
     "devDependencies": {
         "@hey-api/openapi-ts": "^0.97.0",
-        "@types/decompress": "^4.2.7",
         "@types/lodash": "^4.17.27",
         "@types/mustache": "^4.2.6",
         "@types/node": "^26.6.6",
+        "@types/yauzl": "^3.4.0",
         "cross-env": "^10.1.0",
-        "decompress": "^4.2.1",
         "fast-glob": "^3.3.3",
         "happy-dom": "^21.0.4",
         "markdown-it": "^15.0.3",
@@ -33,14 +32,15 @@
         "vite-plugin-handlebars": "^2.0.3",
         "vite-plugin-static-copy": "^4.1.1",
         "vitest": "^5.1.0",
-        "yaml": "^2.9.1"
+        "yaml": "^2.9.1",
+        "yauzl": "^3.4.0"
     },
     "dependencies": {
         "@fortawesome/fontawesome-free": "^6.7.2",
         "@hey-api/client-fetch": "^0.13.1",
         "@inbo/vbp-branding": "^1.1.4",
         "@types/jquery": "^3.5.32",
-        "aws-rum-web": "^2.1.0",
+        "aws-rum-web": "^3.2.1",
         "bootstrap": "^5.3.8",
         "bootstrap-sass": "^3.4.3",
         "compression": "^1.8.2",
@@ -56,5 +56,10 @@
     },
     "allowScripts": {
         "esbuild@0.25.2": true
+    },
+    "overrides": {
+        "uuid": "^11.1.1",
+        "cross-spawn": "^7.1.2",
+        "js-yaml": "^4.3.2"
     }
 }
