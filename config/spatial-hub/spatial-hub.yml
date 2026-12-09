@@ -251,6 +251,7 @@ lists:
     invasive:
       name: "Invasive Species"
       url: "/ws/speciesList/?isInvasive=eq:true&isAuthoritative=eq:true"
+      link: "/lists/?sort=relevance&filters=isAuthoritative:true,isInvasive:true"
       defaultSelected: true
     threatened:
       name: "Threatened Species"
