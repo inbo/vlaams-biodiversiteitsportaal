@@ -26,6 +26,7 @@
   "nav.VBP_survey": "Survey",
   "nav.VBP_introductiefilmpjes": "Introductiefilmpjes",
   "nav.VBP_workshop": "Workshop aanvragen",
+  "nav.VBP_workshop-oplossingen": "Workshop oplossingen",
   
 
   "nav.places": "Geografisch",
@@ -39,6 +40,7 @@
   "nav.help.contact": "Contact",
   "nav.help.VBP_testen": "Problemen melden",
   "nav.help.VBP_workshop": "Workshop aanvragen",
+  "nav.help.VBP_workshop-oplossingen": "Workshop oplossingen",
   "nav.help.wiki": "Wiki",
 
   "index.stats.species-lists": "Soortenlijsten",

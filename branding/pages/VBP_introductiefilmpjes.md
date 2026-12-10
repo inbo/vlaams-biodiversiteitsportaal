@@ -21,7 +21,7 @@ Filmpje
 [Wat meer achtergrondinformatie](https://drive.google.com/file/d/11DaOWpgkwfwNtzib3BsnR_pk50oE_ZlF/view)
 
 Heeft u nog vragen over het gebruik van het VBP? Neem contact op met het
-BVP-team via
+VBP-team via
 [support@vlaamsbiodiversiteit.be](mailto:support.natuurdata@inbo.be).
 
 Dank u voor uw bijdrage aan de verbetering van het Vlaams
