@@ -13,6 +13,16 @@ data steeds met de nodige aandacht en kritische beoordeling te interpreteren.
 Het portaal kan niet aansprakelijk worden gesteld voor eventuele gevolgen van
 het gebruik van deze informatie._
 
+Op deze pagine publiceren we een aantal filmpjes die moeten helpen bij het doorgronden van het VLaams biodiversiteitsportaal. Er zullen gaandeweg filmpjes bijkomen vol met tips over het gebruik van VBP.
+
+## Introductiefilmpje VBP november 2026
+In dit filmpje geven we jullie een algemeen overzicht van het VBP. We nemen je mee doorheen de belangrijkste modules en leggen uit hoe het portaal in elkaar zit.
+Je zou kunnen zeggen dat het portaal een soort van mixer is waar we informatie uit verschillende bronnen bij elkaar brengen om zo te komen tot zinvolle kennis over de biodiversiteit van Vlaanderen, en lichtjes daarbuiten.
+
+[Introductie: 12 minuten](https://drive.google.com/file/d/10dzGYZryH3saMgT7U2nAkiX_g1h6FKkg/view?)
+
+
+
 ### 1\. Toegang tot het Portaal
 
 Uitleg mbt. gebruikersrechten en hoe in te loggen:
@@ -23,6 +33,8 @@ Uitleg mbt. gebruikersrechten en hoe in te loggen:
 Het portaal is ingedeeld in verschillende secties:
 
 ![Navigatiemenu](/images/pages/Afbeelding3.png)
+
+[Wegwijs op de homepage](https://drive.google.com/file/d/1lskdga2N_pDTts1YbxVrPabJYp_PDkLU/view?usp=sharing)
 
 ### 3\. Belangrijkste Modules
 
@@ -38,11 +50,16 @@ Zoek informatie over specifieke soorten.
 
 ![Soorten](/images/pages/Afbeelding5.png)
 
-#### Geografisch Portaal
+[Wat weten we over de driestreepspin, spin van het jaar 2026](https://drive.google.com/file/d/1szgG5P7KWZIrLGQ_9iNIUgxBidOykcTe/view?usp=sharing)
+
+#### Geografisch
 
 Visualiseer gegevens op interactieve kaarten.
 
 ![Geografisch portaal](/images/pages/Afbeelding8.png)
+
+[Vogels uit de vogelrichtlijn in de Kalmthoutse heide](https://drive.google.com/file/d/1szgG5P7KWZIrLGQ_9iNIUgxBidOykcTe/view?usp=sharing)
+[Maak een gebiedsrapport van een gebied naar keuze: 2 minuten](https://drive.google.com/file/d/1l1vwNfs1ixaoJWiHcEH1p1fcF_HCV5r_/view?usp=sharing)
 
 #### Afbeeldingen
 
