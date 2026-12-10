@@ -5,7 +5,7 @@ description: "Vind hier de workshop en de oplossingen."
 
 Wil je het **Vlaams Biodiversiteitsportaal** beter leren kennen? Ga dan zelf aan de slag met onze interactieve workshop!
 
-Via de link hieronder open je een presentatie die je stap voor stap wegwijs maakt in het portaal. Geen saaie theorie, maar concrete opdrachten waarmee je een aantal functies van het portaal in de praktijk uittest.
+Via de link [hier](https://docs.google.com/presentation/d/1Oi1-pfW9j7B3RWUr2wz49mdwEyJ-eQyHEVFx3EmX6xM/edit?usp=sharing) open je een presentatie die je stap voor stap wegwijs maakt in het portaal. Geen saaie theorie, maar concrete opdrachten waarmee je een aantal functies van het portaal in de praktijk uittest.
 
 *Versla de endboss en level up*
 De workshop is opgebouwd uit verschillende levels. Aan het einde van elk level wacht een endboss: een uitdagende eindopdracht waarmee je test of je de VBP module onder de knie hebt. Slaag je erin die op te lossen? Dan ben je helemaal klaar voor het volgende level!
