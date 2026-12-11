@@ -291,19 +291,23 @@ environments:
           - id: utm-grid-1000
             facet: cl10531
             wfsLayer: ALA:utm1_vl_wgs84
+            scale: linear
             maxFeatures: 15000
             minZoom: 9
           - id: utm-grid-5000
             facet: cl200
             wfsLayer: ALA:utm5
+            scale: linear
           - id: ifbl-kwartier
             facet: cl10528
             wfsLayer: ALA:ifblkwart_wgs84
+            scale: linear
             maxFeatures: 15000
             minZoom: 9
           - id: ifbl-uur
             facet: cl201
             wfsLayer: ALA:ifbl
+            scale: linear
         # zoom-dependent display options, the 1 km steps start where utm-grid-1000 / ifbl-kwartier allow (minZoom 9)
         auto:
           - id: auto-utm
@@ -336,11 +340,13 @@ environments:
           - id: utm-grid-1000
             facet: cl10531
             wfsLayer: ALA:utm1_vl_wgs84
+            scale: linear
             maxFeatures: 15000
             minZoom: 12
           - id: utm-grid-5000
             facet: cl200
             wfsLayer: ALA:utm5
+            scale: linear
         # zoom-dependent display options, the 1 km step starts where utm-grid-1000 allows (minZoom 12)
         auto:
           - id: auto-utm
@@ -361,14 +367,17 @@ environments:
           - id: utm-grid-1000
             facet: cl10166
             wfsLayer: ALA:utm1_vl_wgs84
+            scale: linear
             maxFeatures: 15000
             minZoom: 12
           - id: utm-grid-5000
             facet: cl10165
             wfsLayer: ALA:utm5_vl_wgs84
+            scale: linear
           - id: ifbl-uur
             facet: cl10036
             wfsLayer: ALA:ifbluur_vlgrens_wgs84
+            scale: linear
         # zoom-dependent display options, the 1 km step starts where utm-grid-1000 allows (minZoom 12)
         auto:
           - id: auto-utm
