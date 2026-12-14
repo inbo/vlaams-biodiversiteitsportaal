@@ -5,7 +5,12 @@
     background-image: url("../../assets/background-pattern_1_vdccrg.png");
     // Match background pattern with login screen
     background-position: top calc(-1 * ($inbo-banner-height + 1px)) left 0;
-    background-color: #f5f5f5;
+    background-color: $vbp-surface-alt;
+
+    // The light grey pattern, as a darker shade of the dark background
+    :root#{$vbp-dark-selector} & {
+        background-blend-mode: multiply;
+    }
 
     .max-width {
         max-width: $inbo-content-max-width;
@@ -15,7 +20,7 @@
 
     .vbp-content {
         display: block;
-        background-color: #fff;
+        background-color: $vbp-body-bg;
         padding: 2em 4em 4em 4em;
         // No idea why we need the additional 2em
         min-height: calc(
@@ -39,7 +44,7 @@
     }
 
     section#breadcrumb {
-        background-color: white;
+        background-color: $vbp-body-bg;
         border-bottom: 1px solid $inbo-primary;
         overflow: hidden;
         height: 3em;

@@ -1,0 +1,55 @@
+// Defaults of the theme css variables, see @inbo/vbp-branding/theme.
+// A theme chosen by the user overrides them on the html element (inline style),
+// the colour mode is set on it as data-vbp-mode (and data-bs-theme for
+// Bootstrap 5) by the init script (themeInitHtml, the theme-init partial).
+@use "sass:color";
+@use "sass:map";
+
+@mixin vbp-theme-color($name, $value) {
+    --vbp-#{$name}: #{$value};
+    --vbp-#{$name}-rgb: #{color.channel($value, "red", $space: rgb)},
+        #{color.channel($value, "green", $space: rgb)},
+        #{color.channel($value, "blue", $space: rgb)};
+}
+
+@mixin vbp-neutral-colors($mode) {
+    @each $name, $value in map.get($vbp-neutral-colors, $mode) {
+        --vbp-#{$name}: #{$value};
+    }
+}
+
+:root {
+    @include vbp-theme-color("primary", $inbo-default-primary);
+    @include vbp-theme-color("secondary", $inbo-default-secondary);
+    @include vbp-theme-color("link", $inbo-default-link);
+    @include vbp-theme-color("link-hover", $inbo-default-link-hover);
+    --vbp-on-primary: #{$inbo-default-on-primary};
+    --vbp-on-secondary: #{$inbo-default-on-secondary};
+    // The logo keeps its own colours by default (plum and blue colourways of
+    // the logo), a theme sets them from primary and secondary
+    @each $name, $value in map.get($vbp-logo-defaults, "light") {
+        --vbp-#{$name}: #{$value};
+    }
+    @include vbp-neutral-colors("light");
+}
+
+// The dark mode, for pages that have no theme stored (the stored theme always
+// sets the theme colours of its mode)
+:root#{$vbp-dark-selector} {
+    color-scheme: dark;
+    @include vbp-neutral-colors("dark");
+    // Dark mode only, for colours that keep their own value in light mode:
+    // var(--vbp-dark-<name>, <light colour>), see vbp-dark-or in variables.scss
+    @each $name, $value in map.get($vbp-neutral-colors, "dark") {
+        --vbp-dark-#{$name}: #{$value};
+    }
+    @each $name, $value in $vbp-dark-default-colors {
+        @include vbp-theme-color($name, $value);
+    }
+    @each $name, $value in $vbp-dark-default-on-colors {
+        --vbp-on-#{$name}: #{$value};
+    }
+    @each $name, $value in map.get($vbp-logo-defaults, "dark") {
+        --vbp-#{$name}: #{$value};
+    }
+}

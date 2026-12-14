@@ -1,0 +1,145 @@
+// Bootstrap 3 has no dark mode: bootstrap.scss is compiled a second time with
+// these variables, and the declarations that change are added to the
+// stylesheet for html[data-vbp-mode="dark"] (see dark-mode.ts and the
+// vbp-themed-bootstrap plugin in vite.config.ts). Set before Bootstrap's own
+// variables, which are !default, so the variables derived from these follow.
+@use "sass:map";
+@import "./vbp-style/variables.scss";
+
+$_dark: map.get($vbp-neutral-colors, "dark");
+$_body-bg: map.get($_dark, "body-bg");
+$_body-color: map.get($_dark, "body-color");
+$_surface: map.get($_dark, "surface");
+$_surface-alt: map.get($_dark, "surface-alt");
+$_border: map.get($_dark, "border");
+$_muted: map.get($_dark, "muted");
+// Background of grey labels and badges, with white text
+$_grey-bg: #5c6670;
+
+// The grey scale turned around: Bootstrap uses the dark greys for text and
+// the light ones for backgrounds
+$gray-darker: #f1f3f5;
+$gray-dark: $_body-color;
+$gray: #c4cad0;
+$gray-light: $_muted;
+$gray-lighter: $_surface-alt;
+
+$body-bg: $_body-bg;
+$text-color: $_body-color;
+$headings-small-color: $_muted;
+
+$table-bg-accent: #1a1d22;
+$table-bg-hover: $_surface-alt;
+$table-border-color: $_border;
+
+$btn-default-color: $_body-color;
+$btn-default-bg: $_surface-alt;
+$btn-default-border: $_border;
+$btn-link-disabled-color: $_muted;
+
+$input-bg: $_surface;
+$input-bg-disabled: $_surface-alt;
+$input-color: $_body-color;
+$input-border: $_border;
+$input-color-placeholder: #8a939c;
+$legend-color: $_body-color;
+$legend-border-color: $_border;
+$input-group-addon-bg: $_surface-alt;
+
+$dropdown-bg: $_surface;
+$dropdown-border: rgba(255, 255, 255, 0.15);
+$dropdown-fallback-border: $_border;
+$dropdown-divider-bg: $_border;
+$dropdown-link-color: $_body-color;
+$dropdown-link-hover-color: #fff;
+$dropdown-link-hover-bg: $_surface-alt;
+$dropdown-caret-color: #fff;
+
+$navbar-default-color: $_muted;
+$navbar-default-bg: $_surface;
+$navbar-default-border: $_border;
+$navbar-default-link-color: $_body-color;
+$navbar-default-link-hover-color: #fff;
+$navbar-default-link-active-color: #fff;
+$navbar-default-link-active-bg: $_surface-alt;
+$navbar-default-link-disabled-color: $_grey-bg;
+$navbar-default-brand-color: $_body-color;
+$navbar-default-brand-hover-color: #fff;
+$navbar-default-toggle-hover-bg: $_surface-alt;
+$navbar-default-toggle-icon-bar-bg: $_muted;
+$navbar-default-toggle-border-color: $_border;
+
+$nav-tabs-border-color: $_border;
+$nav-tabs-active-link-hover-border-color: $_border;
+$nav-tabs-justified-link-border-color: $_border;
+
+$pagination-bg: $_surface;
+$pagination-border: $_border;
+$pagination-hover-bg: $_surface-alt;
+$pagination-hover-border: $_border;
+$pagination-disabled-bg: $_surface;
+$pagination-disabled-border: $_border;
+
+// Bootstrap 5's dark mode alert colours
+$state-success-text: #75b798;
+$state-success-bg: #051b11;
+$state-success-border: #0f5132;
+$state-info-text: #6edff6;
+$state-info-bg: #032830;
+$state-info-border: #087990;
+$state-warning-text: #ffda6a;
+$state-warning-bg: #332701;
+$state-warning-border: #997404;
+$state-danger-text: #ea868f;
+$state-danger-bg: #2c0b0e;
+$state-danger-border: #842029;
+
+$popover-bg: $_surface;
+$popover-border-color: rgba(255, 255, 255, 0.2);
+$popover-fallback-border-color: $_border;
+
+$label-default-bg: $_grey-bg;
+
+$modal-content-bg: $_surface;
+$modal-content-border-color: rgba(255, 255, 255, 0.2);
+$modal-content-fallback-border-color: $_border;
+$modal-header-border-color: $_border;
+
+$progress-bg: $_surface-alt;
+
+$list-group-bg: $_surface;
+$list-group-border: $_border;
+$list-group-hover-bg: $_surface-alt;
+$list-group-disabled-bg: $_surface-alt;
+$list-group-link-color: $_body-color;
+$list-group-link-heading-color: #fff;
+
+$panel-bg: $_surface;
+$panel-inner-border: $_border;
+$panel-footer-bg: $_surface-alt;
+$panel-default-border: $_border;
+$panel-default-heading-bg: $_surface-alt;
+
+$thumbnail-border: $_border;
+
+$well-bg: $_surface-alt;
+$well-border: $_border;
+
+$badge-bg: $_grey-bg;
+$badge-active-bg: $_body-bg;
+
+$breadcrumb-bg: $_surface-alt;
+$breadcrumb-color: $_grey-bg;
+
+$close-color: #fff;
+$close-text-shadow: 0 1px 0 #000;
+
+$code-color: #f0a1c2;
+$code-bg: #2b1d23;
+$kbd-bg: $_border;
+$pre-bg: $_surface-alt;
+$pre-border-color: $_border;
+
+$hr-border: $_border;
+$page-header-border-color: $_border;
+$blockquote-border-color: $_border;

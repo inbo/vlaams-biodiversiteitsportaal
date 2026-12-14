@@ -16,6 +16,13 @@ import {
     generateRecentPostsJson,
 } from "./template-news";
 import { buildBootstrap5Bundle } from "./bs5-bundle";
+import { compileWithDarkMode } from "./dark-mode";
+import { BOOTSTRAP3_THEME_COLORS, DARK_SELECTOR } from "./theme-colors";
+import { bannerLogo, vbpFaviconPlugin } from "./vbp-logo";
+import { writeThemeDefaults } from "./theme-defaults";
+import { themeInitHtml } from "@inbo/vbp-branding/theme";
+
+writeThemeDefaults();
 
 const replacements = {
     loginStatus: "login-status-dependent",
@@ -38,6 +45,20 @@ export default {
                 footer: resolve(__dirname, "./src/footer.html"),
                 settings: resolve(__dirname, "./src/settings.ts"),
                 "user-profile": resolve(__dirname, "./src/my-profile.html"),
+                "user-profile-colors": resolve(
+                    __dirname,
+                    "./src/my-profile/colors.html",
+                ),
+                "user-profile-colors-preview": resolve(
+                    __dirname,
+                    "./src/my-profile/colors-preview.html",
+                ),
+                // Preset switcher of the colour theme previews, also loaded by
+                // the Bootstrap 5 preview (bs5-bundle.ts) as /js/theme-preview.js
+                "theme-preview": resolve(
+                    __dirname,
+                    "./src/theme/preview-switcher.ts",
+                ),
                 bootstrap: resolve(__dirname, "./src/portal/bootstrap.scss"),
                 "bootstrap-theme": resolve(
                     __dirname,
@@ -134,6 +155,33 @@ export default {
         },
     },
     plugins: [
+        // Bootstrap 3 following the theme colours: compiled by theme-bridge.ts,
+        // vite gets the resulting css (which is valid scss) as the source of
+        // the module
+        {
+            name: "vbp-themed-bootstrap",
+            enforce: "pre",
+            async load(id: string) {
+                const entry = resolve(__dirname, "src/portal/bootstrap.scss");
+                if (id.split("?")[0] !== entry) {
+                    return null;
+                }
+                const { css, themed, fixed, dark } = await compileWithDarkMode({
+                    entry,
+                    colors: BOOTSTRAP3_THEME_COLORS,
+                    loadPaths: [resolve(__dirname, "node_modules")],
+                    darkPrelude: '@import "bootstrap3-dark";',
+                    darkSelector: DARK_SELECTOR,
+                });
+                // console is imported from node:inspector in this file
+                globalThis.console.log(
+                    `Bootstrap 3 theming: ${themed} declarations follow the theme, ${fixed.length} keep the default colour, ${dark} change in dark mode`,
+                );
+                return css;
+            },
+        },
+        // /favicon.ico and /favicon.svg rendered from the logo, see vbp-logo.ts
+        vbpFaviconPlugin(),
         {
             name: "generate-openapi-clients",
             apply: "build",
@@ -227,6 +275,10 @@ export default {
                         return "/" + filePath;
                     },
                 );
+                // The logo comes from @inbo/vbp-branding, see vbp-logo.ts
+                Handlebars.registerPartial("vbp-logo", await bannerLogo());
+                // The colour theme and mode, applied before the page renders
+                Handlebars.registerPartial("theme-init", themeInitHtml);
                 const validExts = new Set([".html", ".hbs"]);
                 const partialDirs = [
                     resolve(__dirname, "src/partials"),

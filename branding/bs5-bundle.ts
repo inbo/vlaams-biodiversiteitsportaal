@@ -2,6 +2,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import Handlebars from "handlebars";
 import * as sass from "sass-embedded";
+import { compileThemed } from "./theme-bridge";
+import { BOOTSTRAP5_THEME_COLORS } from "./theme-colors";
+import { bannerLogo } from "./vbp-logo";
+import { themeInitHtml } from "@inbo/vbp-branding/theme";
 
 /**
  * Builds the Bootstrap 5 header/footer bundle used by services running the
@@ -141,8 +145,9 @@ async function buildStyles({
 
     const alaStyles = path.resolve(srcDir, "portal/ala/ala-styles.css");
     const stylesheets: Record<string, string> = {
-        "bootstrap.min.css": await compile(
+        "bootstrap.min.css": await compileThemedBootstrap5(
             path.resolve(bs5SrcDir, "scss/bootstrap.scss"),
+            nodeModulesDir,
         ),
         "font-awesome.min.css": await compile(
             path.resolve(bs5SrcDir, "scss/font-awesome.scss"),
@@ -160,6 +165,32 @@ async function buildStyles({
         await fs.writeFile(path.resolve(outDir, "css", name), css);
     }
 }
+
+// Bootstrap 5 following the theme colours, see theme-bridge.ts
+async function compileThemedBootstrap5(
+    entry: string,
+    nodeModulesDir: string,
+): Promise<string> {
+    const { css, themed, fixed } = await compileThemed({
+        entry,
+        colors: BOOTSTRAP5_THEME_COLORS,
+        loadPaths: [nodeModulesDir],
+        style: "compressed",
+        allowFixed: BOOTSTRAP5_FIXED,
+    });
+    console.log(
+        `Bootstrap 5 theming: ${themed} declarations follow the theme, ${fixed.length} keep the default colour`,
+    );
+    return css;
+}
+
+// Declarations that keep the default colour, as they cannot be expressed in
+// css: rgb triplets of derived colours (Bootstrap 5 composes them as
+// rgba(var(--x-rgb), alpha)) and colours inside data urls (svg icons)
+export const BOOTSTRAP5_FIXED = [
+    /\{ --bs-[a-z-]+-rgb \}$/,
+    /\{ --bs-(form-switch-bg|form-check-bg-image|accordion-btn(-active)?-icon) \}$/,
+];
 
 // The shared stylesheets reference images relative to their own location
 // (src/assets), vite emits those to /images in the main bundle.
@@ -255,6 +286,11 @@ async function buildTemplates({
         }
     }
 
+    // The logo comes from @inbo/vbp-branding, see vbp-logo.ts
+    handlebars.registerPartial("vbp-logo", await bannerLogo());
+    // The colour theme and mode, applied before the page renders
+    handlebars.registerPartial("theme-init", themeInitHtml);
+
     const context = {
         // Bootstrap 5 data attributes are prefixed: data-bs-toggle
         bsDataPrefix: "bs-",
@@ -294,11 +330,8 @@ async function buildTemplates({
         );
     }
 
-    // Static page to check the bundle without an ala-bootstrap5 based service
-    const testPage = handlebars.compile(
-        await fs.readFile(path.resolve(bs5SrcDir, "test.html"), "utf-8"),
-        { strict: true },
-    );
+    // Static pages rendered with the bundle, without an ala-bootstrap5 based
+    // service: a check of the bundle, and the preview of the colour theme
     const testContext = Object.fromEntries(
         Object.entries(rendered).map(([name, html]) => [
             name,
@@ -308,11 +341,19 @@ async function buildTemplates({
             ),
         ]),
     );
-    await fs.writeFile(
-        path.resolve(outDir, "test.html"),
-        testPage(testContext),
-    );
+    for (const page of STATIC_PAGES) {
+        const template = handlebars.compile(
+            await fs.readFile(path.resolve(bs5SrcDir, page), "utf-8"),
+            { strict: true },
+        );
+        await fs.writeFile(path.resolve(outDir, page), template(testContext));
+    }
+
+    // The colour theme preview loads the preset switcher of the main build
+    await assertExists(path.resolve(distDir, "js/theme-preview.js"));
 }
+
+const STATIC_PAGES = ["test.html", "colors-preview.html"];
 
 // The head modules (auth, i18n, banner search, monitoring) are framework
 // neutral and shared with the Bootstrap 3 bundle: settings.js is configured

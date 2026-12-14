@@ -1,0 +1,98 @@
+// The dark mode on the service pages. The services restyle parts of the page
+// with light colours of their own (a light background under the inherited
+// light text, or dark text on the dark page). Found by checking the text
+// contrast on the service pages in dark mode. Shared by the Bootstrap 3
+// (vbp.scss) and Bootstrap 5 (src/bs5/scss/vbp.scss) bundles.
+//
+// The :root selector puts these above the service rules, which come later.
+
+:root#{$vbp-dark-selector} {
+    // Light island: the maps (light tiles, popups, tooltips, cluster counts)
+    // keep their light colours, and the dark text that came with the page
+    .leaflet-container {
+        color: #333;
+        color-scheme: light;
+    }
+
+    // The Digitaal Vlaanderen footer (digitaal-vlaanderen.css): its own white
+    // background, dark text and blue hover colour
+    .vlw {
+        --vlw-theme-functional-color: #6ea8fe;
+        color: $vbp-body-color;
+    }
+    .vlw .vlw__footer {
+        background: $vbp-surface;
+        border-top-color: $vbp-border;
+    }
+    .vlw :is(h1, h2, h3, h4, h5, h6),
+    .vlw .vlw__footer__body__links__item__cta,
+    .vlw .vlw__footer__language__item__cta {
+        color: $vbp-body-color;
+    }
+    .vlw .vlw__footer__language__item__cta--is-selected {
+        color: $vbp-muted;
+    }
+    .vlw .vlw__footer__body__links__item:not(:last-of-type)::after {
+        background: $vbp-border;
+    }
+    .vlw .vlw__footer__body__icon {
+        fill: $vbp-muted;
+    }
+
+    // biocache-hub, bie-hub: "copy link" buttons
+    a.copyLink {
+        border-color: $vbp-border;
+        color: $vbp-body-color;
+    }
+
+    // biocache-hub (Bootstrap 3): tabs (search, record, advanced search).
+    // Not the Bootstrap 5 tabs (.nav-link), which have no such background.
+    .nav-tabs > li:not(.active) > a:not(.nav-link) {
+        background-color: $vbp-surface-alt;
+        border-color: $vbp-border;
+    }
+
+    // biocache-hub: record page navigation
+    #navBox.nav-pills > li:not(.active) > a {
+        background-color: $vbp-surface-alt;
+        border-color: $vbp-border;
+    }
+
+    // biocache-hub: data profile settings link
+    .DQPrefSettingsLink span {
+        color: $vbp-body-color;
+    }
+
+    // biocache-hub: search results
+    #results .rowA,
+    .resultsLabel {
+        color: $vbp-muted;
+    }
+    #results .resultValue,
+    #results .rowA .occurrenceNames,
+    #results .rowB {
+        color: $vbp-body-color;
+    }
+    #results .rowB {
+        border-bottom-color: $vbp-border;
+    }
+
+    // biocache-hub: explore your area, species list
+    #rightList tbody,
+    #rightListSL tbody,
+    .activeRow {
+        background-color: $vbp-surface-alt;
+    }
+    .activeRow2,
+    tr#info {
+        background-color: $vbp-surface;
+        border-left-color: $vbp-border;
+    }
+
+    // regions
+    #zoomTo,
+    #reset-map,
+    #extra {
+        color: $vbp-muted;
+    }
+}

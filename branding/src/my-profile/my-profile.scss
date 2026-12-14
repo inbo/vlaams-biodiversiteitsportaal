@@ -1,3 +1,6 @@
+@import "../portal/vbp-style/variables.scss";
+@import "../theme/mode-switch";
+
 #my-roles {
     display: flex;
     gap: 1rem;
@@ -26,4 +29,8 @@
 
 .content {
     flex: 1;
+}
+
+#my-profile-theme-mode {
+    margin-top: 1em;
 }

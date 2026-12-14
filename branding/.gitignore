@@ -47,3 +47,6 @@ faunabeheer-assets.zip
 ecopedia-assets.zip
 
 src/ecopedia
+
+# Generated from @inbo/vbp-branding/theme, see theme-defaults.ts
+src/portal/vbp-style/_theme-defaults.scss

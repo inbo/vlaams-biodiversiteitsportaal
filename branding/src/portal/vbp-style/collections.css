@@ -13,33 +13,33 @@
 
 .filter-buttons h2 a:hover {
     box-shadow: none;
-    color: rgb(53, 97, 150);
+    color: var(--vbp-secondary, rgb(53, 97, 150));
 }
 
 /* Remove collection category images */
 .filter-buttons .all a {
     background-image: none;
-    background-color: #f5f5f5;
+    background-color: var(--vbp-dark-surface-alt, #f5f5f5);
 }
 .filter-buttons .fauna a {
     background-image: none;
-    background-color: #f5f5f5;
+    background-color: var(--vbp-dark-surface-alt, #f5f5f5);
 }
 .filter-buttons .insects a {
     background-image: none;
-    background-color: #f5f5f5;
+    background-color: var(--vbp-dark-surface-alt, #f5f5f5);
 }
 .filter-buttons .microbes a {
     background-image: none;
-    background-color: #f5f5f5;
+    background-color: var(--vbp-dark-surface-alt, #f5f5f5);
 }
 .filter-buttons .plants a {
     background-image: none;
-    background-color: #f5f5f5;
+    background-color: var(--vbp-dark-surface-alt, #f5f5f5);
 }
 .filter-buttons .fungi a {
     background-image: none;
-    background-color: #f5f5f5;
+    background-color: var(--vbp-dark-surface-alt, #f5f5f5);
 }
 
 /* Fix ugly shadow on map */
@@ -49,7 +49,7 @@ div > div#map-container {
 
 /* Fix tab contant pain having darker borders than the top tab list */
 .tab-content {  
-    border-bottom: 1px solid #ddd;
-    border-right: 1px solid #ddd;
-    border-left: 1px solid #ddd;
+    border-bottom: 1px solid var(--vbp-dark-border, #ddd);
+    border-right: 1px solid var(--vbp-dark-border, #ddd);
+    border-left: 1px solid var(--vbp-dark-border, #ddd);
 }

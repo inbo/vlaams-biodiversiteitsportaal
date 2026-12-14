@@ -1,6 +1,6 @@
 // style lock icon to geo-portal link
 #geo-locked {
-    color: #888;
+    color: vbp-dark-or("muted", #888);
     position: relative;
     padding-left: 1em;
     margin-left: auto;
@@ -32,10 +32,10 @@
 
     &.active {
         a {
-            background-color: white;
+            background-color: vbp-dark-or("surface", white);
 
             &:hover {
-                background-color: #f7f7f7 !important;
+                background-color: vbp-dark-or("surface-alt", #f7f7f7) !important;
             }
         }
 
@@ -71,7 +71,8 @@
     width: 0;
     opacity: 0;
     margin-right: 10px;
-    background-color: white;
+    background-color: vbp-dark-or("surface", white);
+    color: vbp-dark-or("body-color", inherit);
     overflow: hidden;
     border-color: $inbo-secondary;
     box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);

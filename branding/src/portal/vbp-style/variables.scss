@@ -1,8 +1,51 @@
 // House style colors
 // https://www.vlaanderen.be/vlaanderen-intern-communicatie/huisstijl-en-merkbeleid/overzicht-logos-kleuren-en-huisstijlcoordinatoren/logos-en-kleuren-beleidsdomein-omgeving#instituut-natuur-en-bosonderzoek
-$inbo-primary: rgb(192, 67, 132);
-$inbo-secondary: rgb(53, 97, 150);
+//
+// The theme colours can be changed at runtime (see @inbo/vbp-branding/theme),
+// so the styles use the css variables. The sass defaults below come from that
+// package (theme-defaults.ts writes them): the `$inbo-default-*` colours, for
+// code that needs an actual colour at compile time (the Bootstrap builds, made
+// to follow the variables by theme-bridge.ts, which overrides these defaults)
+// and the variable defaults in _theme-tokens.scss; $vbp-neutral-colors, the
+// neutral colours (page, surfaces, text, borders) per colour mode, light or
+// dark (html[data-vbp-mode="dark"]); $vbp-dark-default-colors and
+// $vbp-dark-default-on-colors, the default theme in dark mode;
+// $vbp-logo-defaults, the logo's own colours.
+@import "./theme-defaults";
+
+$vbp-dark-selector: '[data-vbp-mode="dark"]';
+
+// A colour of its own in light mode, the neutral colour in dark mode
+@function vbp-dark-or($name, $light) {
+    @return var(--vbp-dark-#{$name}, #{$light});
+}
+
+$vbp-body-bg: var(--vbp-body-bg);
+$vbp-body-color: var(--vbp-body-color);
+$vbp-surface: var(--vbp-surface);
+$vbp-surface-alt: var(--vbp-surface-alt);
+$vbp-border: var(--vbp-border);
+$vbp-muted: var(--vbp-muted);
+
+$inbo-primary: var(--vbp-primary);
+$inbo-secondary: var(--vbp-secondary);
+$inbo-on-primary: var(--vbp-on-primary);
+$inbo-on-secondary: var(--vbp-on-secondary);
 $inbo-ternary: rgb(132, 56, 96);
+
+// The logo (src/partials/vbp-logo.html): the flower follows the theme, the
+// bird a shade of it (see themeVariables in @inbo/vbp-branding/theme). While
+// hovered the flower takes the secondary colour, with the orange bird and
+// yellow butterfly of the "blue" colourway of the logo.
+@mixin vbp-logo-colors {
+    --logo-body: var(--vbp-logo-body);
+    --logo-base: var(--vbp-logo-base);
+}
+@mixin vbp-logo-hover-colors {
+    --logo-body: var(--vbp-logo-hover-body);
+    --logo-base: #ec7d31;
+    --logo-detail: #fedc00;
+}
 $inbo-quartenary: rgb(194, 196, 68);
 
 $inbo-font-size-base: 14px;
@@ -18,6 +61,6 @@ $inbo-page-max-width: 70em;
 $inbo-banner-height: 6rem;
 $inbo-footer-height: 12rem;
 
-$inbo-link-color: $inbo-primary;
-$inbo-link-hover-color: $inbo-secondary;
+$inbo-link-color: var(--vbp-link);
+$inbo-link-hover-color: var(--vbp-link-hover);
 $inbo-link-hover-decoration: underline;

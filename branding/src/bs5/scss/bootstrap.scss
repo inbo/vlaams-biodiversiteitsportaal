@@ -1,9 +1,16 @@
 // Bootstrap 5 with the VBP house style, counterpart of ../../portal/bootstrap.scss
 @import "./variables";
 
-$primary: $inbo-primary;
+// Built with the default theme colours and made to follow the theme css
+// variables by theme-bridge.ts (see bs5-bundle.ts), so use the
+// $inbo-default-* colours here.
+$primary: $inbo-default-primary;
 $success: #28a745;
-$info: $inbo-secondary;
+$info: $inbo-default-secondary;
+// Text on active components (nav pills, list group, dropdown, pagination),
+// so it can follow the theme (see theme-bridge.ts)
+$component-active-color: $inbo-default-on-primary;
+$progress-bar-color: $inbo-default-on-primary;
 $warning: #ffc107;
 $danger: #dc3545;
 
@@ -16,9 +23,58 @@ $font-family-sans-serif: $inbo-font-sans;
 $font-family-monospace: $inbo-font-mono;
 $font-family-base: $inbo-font-base;
 
-$link-color: $inbo-link-color;
+$link-color: $inbo-default-link;
 $link-decoration: none;
-$link-hover-color: $inbo-link-hover-color;
+$link-hover-color: $inbo-default-link-hover;
 $link-hover-decoration: $inbo-link-hover-decoration;
 
+// Dark mode: Bootstrap's own colour mode (data-bs-theme="dark", set along
+// with data-vbp-mode by the theme-init partial), with the VBP neutral colours. The
+// theme colours of the dark mode are light shades already (@inbo/vbp-branding/theme),
+// links use them as they are.
+$_vbp-dark: map-get($vbp-neutral-colors, "dark");
+$body-bg-dark: map-get($_vbp-dark, "body-bg");
+$body-color-dark: map-get($_vbp-dark, "body-color");
+$body-secondary-bg-dark: map-get($_vbp-dark, "surface-alt");
+$body-tertiary-bg-dark: map-get($_vbp-dark, "surface");
+$border-color-dark: map-get($_vbp-dark, "border");
+$link-color-dark: $inbo-default-link;
+$link-hover-color-dark: $inbo-default-link-hover;
+
 @import "bootstrap/scss/bootstrap";
+
+// Badges have white text, also with the common `badge bg-primary` (without
+// text-bg-primary): unreadable on light theme colours (the dark mode ones)
+.badge.bg-primary {
+    --bs-badge-color: var(--vbp-on-primary);
+}
+.badge.bg-info {
+    --bs-badge-color: var(--vbp-on-secondary);
+}
+
+// Bootstrap keeps the light table variants in dark mode (black text on a
+// tint of the colour), the theme links on them are unreadable. Use the subtle
+// dark mode colours instead, as the alerts and list group items do. Also a
+// dropdown header colour that is readable on the dark menu.
+[data-bs-theme="dark"] {
+    // Bootstrap's grey ($gray-600) has 3.8:1 on the dark menu
+    .dropdown-menu {
+        --bs-dropdown-header-color: var(--bs-secondary-color);
+    }
+
+    @each $color in primary, secondary, success, info, warning, danger {
+        .table-#{$color} {
+            --bs-table-color: var(--bs-body-color);
+            --bs-table-bg: var(--bs-#{$color}-bg-subtle);
+            --bs-table-border-color: var(--bs-#{$color}-border-subtle);
+            --bs-table-striped-bg: color-mix(in srgb, var(--bs-#{$color}-bg-subtle), white 5%);
+            --bs-table-striped-color: var(--bs-body-color);
+            --bs-table-active-bg: color-mix(in srgb, var(--bs-#{$color}-bg-subtle), white 10%);
+            --bs-table-active-color: var(--bs-body-color);
+            --bs-table-hover-bg: color-mix(in srgb, var(--bs-#{$color}-bg-subtle), white 7.5%);
+            --bs-table-hover-color: var(--bs-body-color);
+        }
+    }
+}
+
+@import "../../portal/vbp-style/theme-tokens";

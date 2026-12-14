@@ -27,19 +27,19 @@
 #occurrenceImages.image-wrapper #taxonImageContainer {
     box-sizing: border-box;
     padding: 12px;
-    background: #f7f8fa;
+    background: var(--vbp-dark-surface-alt, #f7f8fa);
 }
 
 #occurrenceImages.image-wrapper #taxonImage {
-    border: 1px solid #d5dce2;
+    border: 1px solid var(--vbp-dark-border, #d5dce2);
     border-radius: 2px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 #occurrenceImages.image-wrapper .image-attribution {
     padding: 8px 12px;
-    background: #f5f5f5;
-    color: #444;
+    background: var(--vbp-dark-surface-alt, #f5f5f5);
+    color: var(--vbp-dark-body-color, #444);
     font-size: 12px;
     line-height: 1.4;
 }

@@ -1,5 +1,6 @@
 import { User } from "oidc-client-ts";
 import { login, userManagerPromise } from "../auth/auth.ts";
+import { renderModeSwitch } from "../theme/mode-switch.ts";
 
 $(() => {
     initPage();
@@ -96,4 +97,10 @@ function showUserDetails(user: User) {
         document.getElementById("profile-login")!.classList.add("hidden");
         document.getElementById("profile-overview")!.classList.remove("hidden");
     }
+}
+
+// Light or dark, the colours are chosen on /my-profile/colors.html
+const themeMode = document.getElementById("my-profile-theme-mode");
+if (themeMode) {
+    renderModeSwitch(themeMode, { buttonClass: "theme-mode" });
 }

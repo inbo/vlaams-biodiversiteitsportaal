@@ -1,0 +1,28 @@
+// Buttons of src/theme/mode-switch.ts, needs vbp-style/variables.scss
+.theme-modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.theme-mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.6rem 1.4rem;
+    border: 2px solid $vbp-border;
+    border-radius: 6px;
+    background: $vbp-surface;
+    color: $vbp-body-color;
+    font-weight: bold;
+
+    &:hover,
+    &:focus-visible {
+        border-color: $vbp-muted;
+    }
+
+    &.active {
+        border-color: $inbo-primary;
+        box-shadow: 0 0 0 2px $inbo-primary;
+    }
+}
