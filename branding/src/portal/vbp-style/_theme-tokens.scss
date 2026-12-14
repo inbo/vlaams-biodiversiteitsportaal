@@ -38,6 +38,14 @@
         --vbp-grid-step-#{$step}: #{list.nth($vbp-grid-defaults, $step + 1)};
         --biocache-hub-grid-step-#{$step}: var(--vbp-grid-step-#{$step});
     }
+    // The occurrence points on the biocache hub and regions maps: a dark step
+    // of the grid ramp, readable on the light map in both modes (the dark
+    // mode primary colours are too light for it). Read by the services when
+    // they draw the points, instead of their configured map.pointColour.
+    --biocache-hub-point-colour: var(--vbp-grid-step-4);
+    --regions-point-colour: var(--vbp-grid-step-4);
+    // The current location pin on the biocache hub "explore your area" map
+    --biocache-hub-marker-colour: var(--vbp-primary);
 }
 
 // The dark mode, for pages that have no theme stored (the stored theme always

@@ -89,6 +89,55 @@
         border-left-color: $vbp-border;
     }
 
+    // biocache-hub: the track and handles of the search page sliders
+    // (noUiSlider), light grey and white in nouislider.css
+    .noUi-target {
+        background: $vbp-surface-alt;
+        border-color: $vbp-border;
+        box-shadow: none;
+    }
+    .noUi-handle {
+        background: $vbp-surface;
+        border-color: $vbp-border;
+        box-shadow: none;
+
+        &::before,
+        &::after {
+            background: $vbp-muted;
+        }
+    }
+
+    // regions: the region type accordion (jQuery UI smoothness theme, white
+    // and light grey with background images)
+    #accordion {
+        .ui-widget-content,
+        .ui-accordion-content {
+            background: $vbp-surface;
+            border-color: $vbp-border;
+            color: $vbp-body-color;
+        }
+        .ui-accordion-header,
+        .ui-state-default,
+        .ui-state-hover,
+        .ui-state-focus,
+        .ui-state-active {
+            background: $vbp-surface-alt;
+            border-color: $vbp-border;
+            color: $vbp-body-color;
+        }
+        .ui-accordion-header a,
+        h2 a {
+            color: $vbp-body-color;
+        }
+        .ui-widget-content a {
+            color: $inbo-link-color;
+        }
+        // the dark grey triangle icons
+        .ui-icon {
+            filter: invert(1);
+        }
+    }
+
     // regions
     #zoomTo,
     #reset-map,

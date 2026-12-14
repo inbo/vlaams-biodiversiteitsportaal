@@ -1,0 +1,46 @@
+// Colours on the service pages that follow the colour theme, in light and dark
+// mode: the services hard-code them in their own stylesheets. Shared by the
+// Bootstrap 3 (vbp.scss) and Bootstrap 5 (src/bs5/scss/vbp.scss) bundles.
+//
+// The :root selector puts these above the service rules, which come later.
+
+:root {
+    // biocache-hub: year and coordinate uncertainty sliders (noUiSlider) on
+    // the search page, #9c346a in search.css
+    #yearSlider .noUi-connect,
+    #coordinateUncertaintySlider .noUi-connect {
+        background: var(--vbp-primary);
+    }
+
+    // biocache-hub, explore your area: the group or species list row under
+    // the mouse, #dd3102 in exploreYourArea.css
+    .hoverRow,
+    .hoverCell {
+        background-color: var(--vbp-primary);
+        color: var(--vbp-on-primary);
+
+        a:link,
+        a:visited,
+        a:hover,
+        a:active {
+            color: var(--vbp-on-primary);
+        }
+    }
+
+    // regions, region page: the selected group, species list and species,
+    // rgb(192, 67, 132) !important in regions.css
+    tr.groupSelected,
+    tr.groupSelected:hover td,
+    tr.speciesSelected,
+    tr.speciesSelected:hover td {
+        background-color: var(--vbp-primary) !important;
+        color: var(--vbp-on-primary);
+    }
+    tr.groupSelected,
+    tr.speciesSelected {
+        a,
+        .external-link {
+            color: var(--vbp-on-primary);
+        }
+    }
+}
