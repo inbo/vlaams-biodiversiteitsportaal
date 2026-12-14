@@ -47,9 +47,12 @@ export function logoSource(): Promise<string> {
 
 /** The logo as inlined in the banners */
 export async function bannerLogo(): Promise<string> {
+    // width and height: the banner size of the logo while the stylesheet that
+    // sizes it (banner.scss) is not loaded yet, or is a cached version from
+    // before the logo was inline, which would make it fill the page
     const svg = (await logoSource()).replace(
         /^<svg\b/,
-        '<svg role="img" aria-label="Vlaams Biodiversiteitsportaal logo"',
+        '<svg role="img" aria-label="Vlaams Biodiversiteitsportaal logo" width="42" height="42"',
     );
     // Partials are rendered by handlebars, and the Bootstrap 5 ones by mustache
     // in the services as well
