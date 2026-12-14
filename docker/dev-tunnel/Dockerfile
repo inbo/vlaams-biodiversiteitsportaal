@@ -1,6 +1,6 @@
 # Local development only: an SSM port-forward to a host in the AWS VPC (through a running ECS task),
 # exposed on the local docker network. Used by scripts/local-data/dev-data.sh.
-FROM amazonlinux:2023
+FROM amazonlinux:2023.12.20261204.0
 
 ARG TARGETARCH
 ## trivy:ignore:DS-0015  # using BuildKit dnf cache
