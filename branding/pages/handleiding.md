@@ -34,7 +34,7 @@ Het portaal is ingedeeld in verschillende secties:
 
 ![Navigatiemenu](/images/pages/Afbeelding3.png)
 
-[Wegwijs op de homepage](https://drive.google.com/file/d/1lskdga2N_pDTts1YbxVrPabJYp_PDkLU/view?usp=sharing)
+[Filmpje: Wegwijs op de homepage](https://drive.google.com/file/d/1lskdga2N_pDTts1YbxVrPabJYp_PDkLU/view?usp=sharing)
 
 ### 3\. Belangrijkste Modules
 
@@ -50,7 +50,7 @@ Zoek informatie over specifieke soorten.
 
 ![Soorten](/images/pages/Afbeelding5.png)
 
-[Wat weten we over de driestreepspin, spin van het jaar 2026](https://drive.google.com/file/d/1szgG5P7KWZIrLGQ_9iNIUgxBidOykcTe/view?usp=sharing)
+[Filmpje: Wat weten we over de driestreepspin, spin van het jaar 2026](https://drive.google.com/file/d/1szgG5P7KWZIrLGQ_9iNIUgxBidOykcTe/view?usp=sharing)
 
 #### Geografisch
 
@@ -58,8 +58,9 @@ Visualiseer gegevens op interactieve kaarten.
 
 ![Geografisch portaal](/images/pages/Afbeelding8.png)
 
-[Vogels uit de vogelrichtlijn in de Kalmthoutse heide](https://drive.google.com/file/d/1szgG5P7KWZIrLGQ_9iNIUgxBidOykcTe/view?usp=sharing)
-[Maak een gebiedsrapport van een gebied naar keuze: 2 minuten](https://drive.google.com/file/d/1l1vwNfs1ixaoJWiHcEH1p1fcF_HCV5r_/view?usp=sharing)
+[Filmpje: Vogels uit de vogelrichtlijn in de Kalmthoutse heide](https://drive.google.com/file/d/1szgG5P7KWZIrLGQ_9iNIUgxBidOykcTe/view?usp=sharing)  
+
+[Filmpje: Maak een gebiedsrapport van een gebied naar keuze: 2 minuten](https://drive.google.com/file/d/1l1vwNfs1ixaoJWiHcEH1p1fcF_HCV5r_/view?usp=sharing)
 
 #### Afbeeldingen
 
