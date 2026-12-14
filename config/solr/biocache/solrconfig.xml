@@ -34,6 +34,11 @@
     -->
     <luceneMatchVersion>8.4.1</luceneMatchVersion>
 
+    <!-- Always read schema.xml. With the default ManagedIndexSchemaFactory, Solr converts schema.xml
+         into a managed-schema file once and from then on reads only that file, so the schema.xml that
+         upconfig uploads on every deploy was ignored. Nothing edits the schema through the Schema API. -->
+    <schemaFactory class="ClassicIndexSchemaFactory"/>
+
     <!-- <lib/> directives can be used to instruct Solr to load an Jars
          identified and use them to resolve any "plugins" specified in
          your solrconfig.xml or schema2.xml.xml (ie: Analyzers, Request

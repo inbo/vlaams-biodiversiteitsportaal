@@ -37,6 +37,11 @@
     -->
     <luceneMatchVersion>6.6.5</luceneMatchVersion>
 
+    <!-- Always read schema.xml. With the default ManagedIndexSchemaFactory, Solr converts schema.xml
+         into a managed-schema file once and from then on reads only that file, so the schema.xml that
+         upconfig uploads on every deploy was ignored. Nothing edits the schema through the Schema API. -->
+    <schemaFactory class="ClassicIndexSchemaFactory"/>
+
     <circuitBreaker class="solr.CircuitBreakerManager" enabled="true">
         <str name="memEnabled">true</str>
         <str name="memThreshold">98</str>
