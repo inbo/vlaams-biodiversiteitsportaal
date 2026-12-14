@@ -12,6 +12,14 @@
     .leaflet-container {
         color: #333;
         color-scheme: light;
+        // behind the dark base tiles while they load
+        background: #0e0e0e;
+    }
+    // biocache-hub, explore your area: the search radius (black on the
+    // light map)
+    path.biocache-hub-location-radius {
+        stroke: #fff;
+        stroke-opacity: 0.5;
     }
 
     // The Digitaal Vlaanderen footer (digitaal-vlaanderen.css): its own white

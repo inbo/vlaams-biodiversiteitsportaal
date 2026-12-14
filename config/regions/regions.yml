@@ -72,6 +72,8 @@ map:
   maxLng: 4.5
   minimal:
     url: "https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png?key=cb1_2fit_1_dc8cfb005a9997610576579d"
+    # for a page in the portal dark mode
+    darkUrl: "https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png?key=cb1_2fit_1_dc8cfb005a9997610576579d"
     attr: "Map data &copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a>, imagery &copy; <a href='https://cartodb.com/attributions'>CartoDB</a>"
     subdomains: "abcd"
   pointColour: a83d7a

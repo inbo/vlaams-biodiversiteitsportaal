@@ -5,6 +5,7 @@
 @use "sass:color";
 @use "sass:list";
 @use "sass:map";
+@use "sass:math";
 
 @mixin vbp-theme-color($name, $value) {
     --vbp-#{$name}: #{$value};
@@ -38,11 +39,12 @@
         --vbp-grid-step-#{$step}: #{list.nth($vbp-grid-defaults, $step + 1)};
         --biocache-hub-grid-step-#{$step}: var(--vbp-grid-step-#{$step});
     }
-    // The occurrence points on the biocache hub and regions maps: a dark step
-    // of the grid ramp, readable on the light map in both modes (the dark
-    // mode primary colours are too light for it). Read by the services when
-    // they draw the points, instead of their configured map.pointColour.
+    // The occurrence points on the biocache hub, bie hub and regions maps: a
+    // dark step of the grid ramp, readable on the light map (dark mode: see
+    // below). Read by the services when they draw the points, instead of
+    // their configured point colour.
     --biocache-hub-point-colour: var(--vbp-grid-step-4);
+    --bie-hub-point-colour: var(--vbp-grid-step-4);
     --regions-point-colour: var(--vbp-grid-step-4);
     // The current location pin on the biocache hub "explore your area" map
     --biocache-hub-marker-colour: var(--vbp-primary);
@@ -67,4 +69,22 @@
     @each $name, $value in map.get($vbp-logo-defaults, "dark") {
         --vbp-#{$name}: #{$value};
     }
+}
+
+// The maps in dark mode: the services draw dark base tiles (map.minimal.darkUrl,
+// map.default.darkUrl in their config), so the overlays need light colours.
+// Not with the defaults above: these follow the stored theme on the html element.
+:root#{$vbp-dark-selector} {
+    // the points in the (light) dark mode primary colour
+    --biocache-hub-point-colour: var(--vbp-primary);
+    --bie-hub-point-colour: var(--vbp-primary);
+    --regions-point-colour: var(--vbp-primary);
+    // the grid ramp reversed, the most records in the lightest colour, and
+    // without its darkest colour, which disappears on the dark map (the two
+    // highest classes share the lightest colour)
+    @for $step from 0 to list.length($vbp-grid-defaults) {
+        --biocache-hub-grid-step-#{$step}: var(--vbp-grid-step-#{math.max(0, list.length($vbp-grid-defaults) - 2 - $step)});
+    }
+    // the region outlines on the regions page (black on the light map)
+    --regions-polygon-stroke: #c8ccd0;
 }
