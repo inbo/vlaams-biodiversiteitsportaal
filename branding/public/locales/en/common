@@ -121,6 +121,7 @@
   "theme.preview-panel": "Panel",
   "theme.preview-text": "Text with a",
   "theme.preview-link": "link",
+  "theme.preview-grid": "Grid colours on maps",
   "theme.low-contrast": "Too little contrast, text is hard to read",
   "theme.color.primary": "Main colour",
   "theme.color.secondary": "Second colour",

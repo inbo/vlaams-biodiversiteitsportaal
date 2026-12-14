@@ -1,3 +1,4 @@
+@use "sass:list";
 @import "../portal/vbp-style/variables.scss";
 @import "../theme/mode-switch";
 
@@ -118,5 +119,31 @@
 
     .btn {
         margin-bottom: 0.5rem;
+    }
+}
+
+// The occurrence grid colours of the biocache maps, few to many records
+.theme-grid-preview {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+
+    span {
+        margin-right: 0.5rem;
+    }
+
+    .grid-step {
+        display: inline-block;
+        width: 1.5rem;
+        height: 1.5rem;
+        border: 1px solid var(--vbp-border);
+        opacity: 0.8;
+    }
+
+    @for $step from 0 to list.length($vbp-grid-defaults) {
+        .grid-step-#{$step} {
+            background-color: var(--vbp-grid-step-#{$step});
+        }
     }
 }

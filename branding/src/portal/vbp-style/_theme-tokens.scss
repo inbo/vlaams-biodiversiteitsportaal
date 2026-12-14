@@ -3,6 +3,7 @@
 // the colour mode is set on it as data-vbp-mode (and data-bs-theme for
 // Bootstrap 5) by the init script (themeInitHtml, the theme-init partial).
 @use "sass:color";
+@use "sass:list";
 @use "sass:map";
 
 @mixin vbp-theme-color($name, $value) {
@@ -31,6 +32,12 @@
         --vbp-#{$name}: #{$value};
     }
     @include vbp-neutral-colors("light");
+    // The occurrence grid cells of the biocache hub maps, in both modes (the
+    // map stays light): a ramp of the INBO blue, a theme sets its own
+    @for $step from 0 to list.length($vbp-grid-defaults) {
+        --vbp-grid-step-#{$step}: #{list.nth($vbp-grid-defaults, $step + 1)};
+        --biocache-hub-grid-step-#{$step}: var(--vbp-grid-step-#{$step});
+    }
 }
 
 // The dark mode, for pages that have no theme stored (the stored theme always
