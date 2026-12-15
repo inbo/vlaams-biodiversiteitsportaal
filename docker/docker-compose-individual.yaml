@@ -347,8 +347,14 @@ services:
       test: pg_isready
 
   geoserver:
-    image: kartoza/geoserver:2.28.5
+    image: docker.osgeo.org/geoserver:3.0.2.1
     read_only: true
+    # The image changes Tomcat's configuration when starting: run from a copy in /tmp
+    entrypoint: ["bash", "-c"]
+    command:
+      - cp -r /usr/local/tomcat /tmp/ && exec bash /opt/startup.sh
+    tmpfs:
+      - /tmp
     networks:
       default:
         aliases:
@@ -359,30 +365,26 @@ services:
       #Spatials service data folder. If they are both in the same machine, some layers are not needed to be uploaded.
       - spatial-data:/data/spatial-data:ro
       - geoserver-data:/data/geoserver_data_dir
+      - ../config:/config:ro
     ports:
       - "8079:8080"
     environment:
-      JAVA_OPTS: -Xmx1g -Xms128m -Xss256k
-      #Geoserver
+      CATALINA_HOME: /tmp/tomcat
+      EXTRA_JAVA_OPTS: -Xms128m -Xmx1g -DRELINQUISH_LOG4J_CONTROL=true -Dlog4j2.configurationFile=/config/spatial-service/log4j2.xml
+      # Same user as spatial-service, which shares the data volume
+      RUN_UNPRIVILEGED: "true"
+      RUN_WITH_USER_UID: 1000
+      RUN_WITH_USER_GID: 1000
+      CHANGE_OWNERSHIP_ON_FOLDERS: /data/geoserver_data_dir /tmp/tomcat/conf /tmp/tomcat/logs /tmp/tomcat/work /tmp/tomcat/temp
+      # Resets all users and roles on every start
       GEOSERVER_ADMIN_USER: admin
       GEOSERVER_ADMIN_PASSWORD: geoserver
-      #If you want to create a user/password
-      #NEW_USER: true
-      USERNAME: admin
-      PASS: my-super-secret-password
-      #Geoserver internal server url. It is used to run a local script to init geoserver
-      GEOSERVER_URL: http://localhost:8080/geoserver
-      GEOSERVER_LOG_PROFILE: PRODUCTION_LOGGING
       GEOSERVER_DATA_DIR: /data/geoserver_data_dir
       GEOWEBCACHE_CACHE_DIR: /data/geoserver_data_dir/gwc
-      GEOSERVER_LOG_LOCATION: /data/geoserver_data_dir/logs/geoserver.log
-      FOOTPRINTS_DATA_DIR: /data/geoserver_data_dir/footprints_dir
-      RELINQUISH_LOG4J_CONTROL: true
-      ENABLE_JSONP: true
-      MAX_FILTER_RULES: 20
-      OPTIMIZE_LINE_WIDTH: false
+      SKIP_DEMO_DATA: "true"
+      CORS_ENABLED: "true"
     healthcheck:
-      test: curl --fail --head --silent http://localhost:8080
+      test: curl --fail --silent http://localhost:8080/geoserver/index.html
 
   mysql:
     image: mysql

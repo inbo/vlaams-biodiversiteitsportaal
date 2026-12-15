@@ -138,7 +138,7 @@ services:
       test: pg_isready
 
   geoserver:
-    image: kartoza/geoserver:2.28.5
+    image: docker.osgeo.org/geoserver:3.0.2.1
     networks:
       default:
         aliases:
@@ -152,24 +152,21 @@ services:
     ports:
       - "8079:8080"
     environment:
-      INITIAL_MEMORY: 128m
-      MAXIMUM_MEMORY: 1g
-      ADDITIONAL_JAVA_STARTUP_OPTIONS: -DRELINQUISH_LOG4J_CONTROL=true -Dlog4j2.configurationFile=/config/spatial-service/log4j2.xml
-      #Geoserver
+      EXTRA_JAVA_OPTS: -Xms128m -Xmx1g -DRELINQUISH_LOG4J_CONTROL=true -Dlog4j2.configurationFile=/config/spatial-service/log4j2.xml
+      # Same user as the Tomcats, which share the data volume
+      RUN_UNPRIVILEGED: "true"
+      RUN_WITH_USER_UID: 1000
+      RUN_WITH_USER_GID: 1000
+      CHANGE_OWNERSHIP_ON_FOLDERS: /data/geoserver_data_dir /usr/local/tomcat/conf /usr/local/tomcat/logs /usr/local/tomcat/work /usr/local/tomcat/temp
+      # Resets all users and roles on every start
       GEOSERVER_ADMIN_USER: admin
       GEOSERVER_ADMIN_PASSWORD: geoserver
-      #If you want to create a user/password
-      #NEW_USER: true
-      USERNAME: admin
-      PASS: my-super-secret-password
-      #Geoserver internal server url. It is used to run a local script to init geoserver
-      GEOSERVER_URL: http://localhost:8080/geoserver
       GEOSERVER_DATA_DIR: /data/geoserver_data_dir
       GEOWEBCACHE_CACHE_DIR: /data/geoserver_data_dir/gwc
-      FOOTPRINTS_DATA_DIR: /data/geoserver_data_dir/footprints_dir
-      CONSOLE_HANDLER_LEVEL: INFO
+      SKIP_DEMO_DATA: "true"
+      CORS_ENABLED: "true"
     healthcheck:
-      test: curl --fail --head --silent http://localhost:8080
+      test: curl --fail --silent http://localhost:8080/geoserver/index.html
 
   mysql:
     image: mysql
