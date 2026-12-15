@@ -33,6 +33,30 @@ Of bekijk alvast deze filmpjes.
 [![Filmpje: Wat weten we over de driestreepspin, spin van het jaar 2026](../branding/public/images/pages/toegang/afbeeldingfilmpje.jpeg "Filmpje: Wat weten we over de driestreepspin, spin van het jaar 2026")](https://drive.google.com/file/d/1szgG5P7KWZIrLGQ_9iNIUgxBidOykcTe/view?usp=sharing)
 
 
+<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+  <div style="flex: 1 1 250px; max-width: 300px; text-align: center;">
+    <a href="https://drive.google.com/file/d/10dzGYZryH3saMgT7U2nAkiX_g1h6FKkg/view?" target="_blank" style="text-decoration: none; color: inherit;">
+      <img src="../branding/public/images/pages/toegang/afbeeldingfilmpje.jpeg" alt="Filmpje: Introductie: 12 minuten" style="width: 100%; border-radius: 8px; display: block; margin-bottom: 8px;" />
+      <strong>Introductie: 12 minuten</strong>
+    </a>
+  </div>
+
+  <div style="flex: 1 1 250px; max-width: 300px; text-align: center;">
+    <a href="https://drive.google.com/file/d/1lskdga2N_pDTts1YbxVrPabJYp_PDkLU/view?usp=sharing" target="_blank" style="text-decoration: none; color: inherit;">
+      <img src="../branding/public/images/pages/toegang/afbeeldingfilmpje.jpeg" alt="Filmpje: Wegwijs op de homepage" style="width: 100%; border-radius: 8px; display: block; margin-bottom: 8px;" />
+      <strong>Wegwijs op de homepage</strong>
+    </a>
+  </div>
+
+  <div style="flex: 1 1 250px; max-width: 300px; text-align: center;">
+    <a href="https://drive.google.com/file/d/1szgG5P7KWZIrLGQ_9iNIUgxBidOykcTe/view?usp=sharing" target="_blank" style="text-decoration: none; color: inherit;">
+      <img src="../branding/public/images/pages/toegang/afbeeldingfilmpje.jpeg" alt="Filmpje: Wat weten we over de driestreepspin, spin van het jaar 2026" style="width: 100%; border-radius: 8px; display: block; margin-bottom: 8px;" />
+      <strong>Wat weten we over de driestreepspin, spin van het jaar 2026</strong>
+    </a>
+  </div>
+</div>
+
+
 ![Xmas](/images/pages/news/kerstwensen.png)
 
 
