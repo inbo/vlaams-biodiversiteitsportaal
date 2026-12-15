@@ -4,8 +4,8 @@ ARG BUILDPLATFORM=linux/amd64
 # What is built: one source of truth, used for the checkout AND the labels of the final image.
 # COMMIT must be a full commit SHA (checked after the checkout).
 ARG SOURCE=https://github.com/inbo/vbp-spatial-service.git
-# Branch develop-vbp
-ARG COMMIT=7fb406006a7aad40901c28dbace985f0795b5a54
+# Branch fix/geoserver-3 (develop-vbp with the GeoServer 3 fixes)
+ARG COMMIT=0240588e023b14c98c63ef10391098c0d9b9da63
 # App version at COMMIT (build.gradle), used for the war name and the labels
 ARG APP_VERSION=3.2.0-SNAPSHOT
 
