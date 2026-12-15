@@ -24,7 +24,7 @@ helpt je zo meer te leren over de biodiversiteit van Vlaanderen en de gebieden
 errond.
 
 <a href="https://drive.google.com/file/d/10dzGYZryH3saMgT7U2nAkiX_g1h6FKkg/view?" target="_blank" rel="noopener noreferrer" style="display: block; max-width: 360px; margin: 20px auto; text-align: center; color: inherit; text-decoration: none;">
-  <img src="/images/pages/afbeelding17.png" alt="Bekijk de introductievideo van het Vlaams Biodiversiteitsportaal" style="display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 8px;">
+  <img src="/images/pages/toegang/afbeeldingfilmpje.jpeg" alt="Bekijk de introductievideo van het Vlaams Biodiversiteitsportaal" style="display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 8px;">
   <strong>Filmpje: Introductie: 12 minuten</strong>
 </a>
 
@@ -40,7 +40,7 @@ Via het navigatiemenu ga je naar de verschillende onderdelen van het portaal.
 ![Navigatiemenu van het Vlaams Biodiversiteitsportaal](/images/pages/Afbeelding3.png)
 
 <a href="https://drive.google.com/file/d/1lskdga2N_pDTts1YbxVrPabJYp_PDkLU/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="display: block; max-width: 360px; margin: 20px auto; text-align: center; color: inherit; text-decoration: none;">
-  <img src="/images/pages/afbeelding17.png" alt="Bekijk de video over navigeren op de homepage" style="display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 8px;">
+  <img src="/images/pages/toegang/afbeeldingfilmpje.jpeg" alt="Bekijk de video over navigeren op de homepage" style="display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 8px;">
   <strong>Filmpje: Wegwijs op de homepage</strong>
 </a>
 
@@ -59,7 +59,7 @@ Zoek informatie over specifieke soorten.
 ![Soorten in het Vlaams Biodiversiteitsportaal](/images/pages/Afbeelding5.png)
 
 <a href="https://drive.google.com/file/d/1szgG5P7KWZIrLGQ_9iNIUgxBidOykcTe/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="display: block; max-width: 360px; margin: 20px auto; text-align: center; color: inherit; text-decoration: none;">
-  <img src="/images/pages/afbeelding17.png" alt="Bekijk de video over de driestreepspin, spin van het jaar 2026" style="display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 8px;">
+  <img src="images/pages/toegang/afbeeldingfilmpje.jpeg" alt="Bekijk de video over de driestreepspin, spin van het jaar 2026" style="display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 8px;">
   <strong>Filmpje: Wat weten we over de driestreepspin, spin van het jaar 2026</strong>
 </a>
 
@@ -70,12 +70,12 @@ Bekijk en visualiseer gegevens op interactieve kaarten.
 ![Geografisch portaal](/images/pages/Afbeelding8.png)
 
 <a href="https://drive.google.com/file/d/1szgG5P7KWZIrLGQ_9iNIUgxBidOykcTe/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="display: block; max-width: 360px; margin: 20px auto; text-align: center; color: inherit; text-decoration: none;">
-  <img src="/images/pages/afbeelding17.png" alt="Bekijk de video over vogels uit de vogelrichtlijn in de Kalmthoutse Heide" style="display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 8px;">
+  <img src="/images/pages/toegang/afbeeldingfilmpje.jpeg" alt="Bekijk de video over vogels uit de vogelrichtlijn in de Kalmthoutse Heide" style="display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 8px;">
   <strong>Filmpje: Vogels uit de vogelrichtlijn in de Kalmthoutse Heide</strong>
 </a>
 
 <a href="https://drive.google.com/file/d/1l1vwNfs1ixaoJWiHcEH1p1fcF_HCV5r_/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="display: block; max-width: 360px; margin: 20px auto; text-align: center; color: inherit; text-decoration: none;">
-  <img src="/images/pages/afbeelding17.png" alt="Bekijk de video over het maken van een gebiedsrapport" style="display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 8px;">
+  <img src="/images/pages/toegang/afbeeldingfilmpje.jpeg" alt="Bekijk de video over het maken van een gebiedsrapport" style="display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 8px;">
   <strong>Filmpje: Maak een gebiedsrapport van een gebied naar keuze (2 minuten)</strong>
 </a>
 
