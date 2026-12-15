@@ -26,11 +26,11 @@ Nieuwsgierig geworden? Neem snel een kijkje op natuurdata.inbo.be, ontdek de ver
 Ben je klaar om nog dieper in het VBP te duiken, probeer dan de online versie van de workshop. Meer info vind je [hier](https://natuurdata.inbo.be/pages/VBP_workshop-oplossingen.html)
 Of bekijk alvast deze filmpjes.
 
-[Introductie: 12 minuten](https://drive.google.com/file/d/10dzGYZryH3saMgT7U2nAkiX_g1h6FKkg/view?)  
+[![Filmpje: Introductie: 12 minuten](.../branding/public/images/pages/toegang/afbeeldingfilmpje.jpeg "Filmpje: Introductie: 12 minuten")](https://drive.google.com/file/d/10dzGYZryH3saMgT7U2nAkiX_g1h6FKkg/view?)
 
-[Wegwijs op de homepage](https://drive.google.com/file/d/1lskdga2N_pDTts1YbxVrPabJYp_PDkLU/view?usp=sharing)  
+[![Filmpje: Wegwijs op de homepage](.../branding/public/images/pages/toegang/afbeeldingfilmpje.jpeg "Filmpje: Wegwijs op de homepage")](https://drive.google.com/file/d/1lskdga2N_pDTts1YbxVrPabJYp_PDkLU/view?usp=sharing)
 
-[Wat weten we over de driestreepspin, spin van het jaar 2026](https://drive.google.com/file/d/1szgG5P7KWZIrLGQ_9iNIUgxBidOykcTe/view?usp=sharing)  
+[![Filmpje: Wat weten we over de driestreepspin, spin van het jaar 2026](../branding/public/images/pages/toegang/afbeeldingfilmpje.jpeg "Filmpje: Wat weten we over de driestreepspin, spin van het jaar 2026")](https://drive.google.com/file/d/1szgG5P7KWZIrLGQ_9iNIUgxBidOykcTe/view?usp=sharing)
 
 
 ![Xmas](/images/pages/news/kerstwensen.png)
