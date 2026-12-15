@@ -59,7 +59,7 @@ Zoek informatie over specifieke soorten.
 ![Soorten in het Vlaams Biodiversiteitsportaal](/images/pages/Afbeelding5.png)
 
 <a href="https://drive.google.com/file/d/1szgG5P7KWZIrLGQ_9iNIUgxBidOykcTe/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="display: block; max-width: 360px; margin: 20px auto; text-align: center; color: inherit; text-decoration: none;">
-  <img src="images/pages/toegang/afbeeldingfilmpje.jpeg" alt="Bekijk de video over de driestreepspin, spin van het jaar 2026" style="display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 8px;">
+  <img src="https://natuurdata.inbo.be/image-service/store/f/3/2/6/dc85cc7e-9189-4de4-9c64-f46b5389623f/tms/2/0/1.png" alt="Bekijk de video over de driestreepspin, spin van het jaar 2026" style="display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 8px;">
   <strong>Filmpje: Wat weten we over de driestreepspin, spin van het jaar 2026</strong>
 </a>
 
