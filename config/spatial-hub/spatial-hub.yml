@@ -224,6 +224,7 @@ layersService:
   url: "${common.protocol}://${common.domain}/spatial-service"
 
 areaReport:
+  pdfEnabled: true
   hiddenItems:
     - expertDistributions
     - checklistAreas
