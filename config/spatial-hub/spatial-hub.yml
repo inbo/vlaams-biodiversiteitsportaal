@@ -544,6 +544,8 @@ presetWMSServers:
     url: "https://data.geo.be/ws/bcc/wms"
   - name: "GRB"
     url: "https://geo.api.vlaanderen.be/GRB/wms"
+  - name: "Oost-Vlaanderen - Geodata"
+    url: "https://gis.oost-vlaanderen.be/server/services/GEODATA/Geodata_Oost_Vlaanderen/MapServer/WMSServer"
   - name: "INBO - ARPL"
     url: "https://gisservices.inbo.be/arcgis/services/ARPL/MapServer/WMSServer"
   - name: "INBO - BWK"
