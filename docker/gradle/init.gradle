@@ -80,3 +80,21 @@ allprojects {
         maven { url "https://nexus.ala.org.au/content/groups/public/" }
     }
 }
+
+// Embedded Tomcat: Grails 6 / Spring Boot 2.7 pins an old 9.0.x. Raise every 9.0.x to the version below.
+// This has to run after the project is evaluated: the Spring dependency management plugin adds its
+// own resolution rule, and the last rule wins. Tomcat 10+ (jakarta namespace) is left alone.
+// NOTE: a change in docker/gradle does not release any image, the release workflow only looks at
+// docker/<component>/. Touch the Dockerfile of every component that has to be rebuilt.
+def tomcat9Version = "9.0.125"
+def tomcatGroups = ["org.apache.tomcat.embed", "org.apache.tomcat"]
+gradle.afterProject { project ->
+    project.configurations.configureEach {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group in tomcatGroups && details.target.version?.startsWith("9.0.")) {
+                details.useVersion(tomcat9Version)
+                details.because("latest Tomcat 9.0 patch release")
+            }
+        }
+    }
+}

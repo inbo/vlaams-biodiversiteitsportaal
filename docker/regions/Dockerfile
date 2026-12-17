@@ -9,6 +9,7 @@ ARG COMMIT=c78c2f992d68fdacfa68dd9a0426c030be7449b7
 # App version at COMMIT (build.gradle), used for the war name and the labels
 ARG APP_VERSION=4.1.0-SNAPSHOT
 
+# Embedded Tomcat is raised to 9.0.125 in docker/gradle/init.gradle
 FROM --platform=${BUILDPLATFORM} custom-gradle AS builder
 
 ARG SOURCE
