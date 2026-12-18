@@ -88,12 +88,127 @@ allprojects {
 // docker/<component>/. Touch the Dockerfile of every component that has to be rebuilt.
 def tomcat9Version = "9.0.125"
 def tomcatGroups = ["org.apache.tomcat.embed", "org.apache.tomcat"]
+
+// Security patch releases for libraries that the (upstream ALA) builds pin to vulnerable versions.
+// Rules only apply within the version line that is already in use (see `line`) and only raise a
+// version, never lower it. No major/minor jumps of frameworks (Spring, Grails, H2, Tika, SnakeYAML,
+// ...): those need changes in the application itself.
+def jacksonGroups = [
+    "com.fasterxml.jackson",  // jackson-bom
+    "com.fasterxml.jackson.core",
+    "com.fasterxml.jackson.dataformat",
+    "com.fasterxml.jackson.datatype",
+    "com.fasterxml.jackson.module",
+    "com.fasterxml.jackson.jaxrs",
+    "com.fasterxml.jackson.jakarta.rs",
+    "com.fasterxml.jackson.jr",
+]
+def jacksonVersion = "2.18.13"
+// jackson-dataformat-yaml 2.15+ needs SnakeYAML 2 (NoSuchMethodError on the SnakeYAML 1.x that Spring Boot 2.7
+// uses), so the YAML module is not raised. Where Jackson's own jackson-bom alignment (Gradle module metadata of
+// the raised modules) would pull it to jacksonVersion anyway, it is held at the last 2.14 release, which
+// works with SnakeYAML 1.33 on top of jackson-core/databind 2.18. (Builds using the Spring dependency
+// management plugin keep the YAML module version that Spring Boot pins.)
+def jacksonYamlVersion = "2.14.3"
+def securityOverrides = [
+    [
+        // pac4j 5.7.x only. The 6.0.x line is NOT raised: the fix is in 6.3.3, which renames
+        // TokenValidator.validate(), used by ala-ws-security 7.0.x (AlaJwtProfileCreator).
+        match: { g, n -> g == "org.pac4j" && n.startsWith("pac4j-") },
+        line: ~/5\.7\..*/, version: "5.7.11",
+        because: "CVE-2026-29000 (pac4j-jwt), CVE-2026-40458 (pac4j-core)",
+    ],
+    [
+        match: { g, n -> g == "org.bouncycastle" && n.endsWith("-jdk18on") },
+        line: ~/1\.(7|8)\d(\..*)?/, version: "1.85",
+        because: "CVE-2026-8763, CVE-2025-14813, CVE-2026-5598, CVE-2026-13506",
+    ],
+    [
+        match: { g, n -> g == "io.netty" },
+        line: ~/4\.1\..*/, version: "4.1.139.Final",
+        because: "CVE-2025-55163, CVE-2025-24970, CVE-2026-33870, CVE-2026-42579, ... (fixed up to 4.1.137.Final)",
+    ],
+    [
+        // No patched 2.13/2.14 release exists. 2.18 is the oldest maintained 2.x line.
+        // jackson-dataformat-yaml is excluded, see jacksonYamlVersion.
+        match: { g, n -> g in jacksonGroups && !n.contains("scala") && n != "jackson-dataformat-yaml" },
+        line: ~/2\.1[2-7]\..*/, version: jacksonVersion,
+        because: "CVE-2026-89425, CVE-2026-68494, CVE-2026-54512, CVE-2026-54513, CVE-2026-91776, CVE-2026-91777, CVE-2025-52999",
+    ],
+    [
+        match: { g, n -> g == "ch.qos.logback" && n in ["logback-classic", "logback-core", "logback-access"] },
+        line: ~/1\.2\..*/, version: "1.2.13",
+        because: "CVE-2023-6378, CVE-2023-6481",
+    ],
+    [
+        match: { g, n -> g == "commons-fileupload" && n == "commons-fileupload" },
+        line: ~/1\..*/, version: "1.6.0",
+        because: "CVE-2025-48976, CVE-2023-24998, CVE-2016-1000031",
+    ],
+    [
+        match: { g, n -> g == "commons-io" && n == "commons-io" },
+        line: ~/2\..*/, version: "2.14.0",
+        because: "CVE-2024-47554",
+    ],
+    [
+        match: { g, n -> g == "org.postgresql" && n == "postgresql" },
+        line: ~/42\.[5-7]\..*/, version: "42.7.15",
+        because: "CVE-2024-1597, CVE-2026-42198, CVE-2026-54291",
+    ],
+    [
+        match: { g, n -> g == "com.nimbusds" && n == "nimbus-jose-jwt" },
+        line: ~/9\..*/, version: "9.48",
+        because: "CVE-2023-52428",
+    ],
+    [
+        match: { g, n -> g == "net.minidev" && n in ["json-smart", "accessors-smart"] },
+        line: ~/2\.[34]\..*/, version: "2.4.11",
+        because: "CVE-2023-1370",
+    ],
+    [
+        match: { g, n -> g == "org.xerial.snappy" && n == "snappy-java" },
+        line: ~/1\.1\.10\..*/, version: "1.1.10.9",
+        because: "CVE-2023-43642, CVE-2026-93451, CVE-2026-108106",
+    ],
+    [
+        match: { g, n -> g == "org.freemarker" && n == "freemarker" },
+        line: ~/2\.3\..*/, version: "2.3.35",
+        because: "CVE-2026-84939",
+    ],
+]
+
+// true if version a is lower than version b (numeric parts compared numerically, e.g. 4.1.99.Final < 4.1.139.Final)
+def isOlder = { String a, String b ->
+    def pa = a.tokenize(".-"), pb = b.tokenize(".-")
+    for (int i = 0; i < Math.max(pa.size(), pb.size()); i++) {
+        def x = i < pa.size() ? pa[i] : "0", y = i < pb.size() ? pb[i] : "0"
+        int c = (x.isInteger() && y.isInteger()) ? (x as Integer) <=> (y as Integer) : x <=> y
+        if (c != 0) return c < 0
+    }
+    return false
+}
+
 gradle.afterProject { project ->
     project.configurations.configureEach {
         resolutionStrategy.eachDependency { details ->
-            if (details.requested.group in tomcatGroups && details.target.version?.startsWith("9.0.")) {
+            def group = details.requested.group
+            def name = details.requested.name
+            def version = details.target.version
+            if (group in tomcatGroups && version?.startsWith("9.0.")) {
                 details.useVersion(tomcat9Version)
                 details.because("latest Tomcat 9.0 patch release")
+                return
+            }
+            if (!version) return
+            if (group == "com.fasterxml.jackson.dataformat" && name == "jackson-dataformat-yaml" && version == jacksonVersion) {
+                details.useVersion(jacksonYamlVersion)
+                details.because("jackson-dataformat-yaml ${jacksonVersion} needs SnakeYAML 2, Spring Boot 2.7 pins SnakeYAML 1.x")
+                return
+            }
+            def rule = securityOverrides.find { it.match(group, name) && version ==~ it.line }
+            if (rule && isOlder(version, rule.version)) {
+                details.useVersion(rule.version)
+                details.because("security patch release: ${rule.because}")
             }
         }
     }

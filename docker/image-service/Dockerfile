@@ -8,6 +8,8 @@ ARG COMMIT=a985729fd00f985a127e50ecace3190715001f2d
 # App version at COMMIT (root gradle.properties), used for the war name and the labels
 ARG APP_VERSION=4.2.0-SNAPSHOT
 
+# Security patch releases of libraries (pac4j 5.7, Jackson, Netty, Bouncy Castle, ...)
+# are set in docker/gradle/init.gradle
 FROM --platform=${BUILDPLATFORM} custom-gradle-jdk21 AS builder
 
 ARG SOURCE
