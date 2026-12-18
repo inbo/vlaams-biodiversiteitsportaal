@@ -14,6 +14,14 @@
       "tab": "ecopedia",
       "speciesList": "dr66",
       "contentKey": "contentFilePath"
+    },
+    {
+      "tab": "libellen",
+      "speciesList": "dr87",
+      "contentKey": "contentFilePath",
+      "contentType": "report",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseLabel": "CC BY 4.0"
     }
   ]
 }
