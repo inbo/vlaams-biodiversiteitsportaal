@@ -68,8 +68,4 @@ for lang in ${LANGUAGES}; do
   crowdin file download -l ${lang} --project-id=${PROJECT_ID} --token="${CROWDIN_TOKEN}" spatial-service/messages.properties -d ./config/spatial-service/i18n/crowdin
   mv ./config/spatial-service/i18n/crowdin/messages.properties ./config/spatial-service/i18n/crowdin/messages_${lang//-/_}.properties
 
-  # species-list
-  crowdin file download -l ${lang} --project-id=${PROJECT_ID} --token="${CROWDIN_TOKEN}" specieslist-webapp/messages.properties -d ./config/species-list/i18n/crowdin
-  mv ./config/species-list/i18n/crowdin/messages.properties ./config/species-list/i18n/crowdin/messages_${lang//-/_}.properties
-
 done

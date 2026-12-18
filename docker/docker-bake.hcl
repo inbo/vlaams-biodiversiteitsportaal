@@ -75,7 +75,6 @@ target "portal-full-jdk17" {
     "apikey"       = "target:apikey"
     "biocache-hub" = "target:biocache-hub"
     "regions"      = "target:regions"
-    "species-list" = "target:species-list"
   }
   tags = ["${DOCKER_REPO}/inbo-vbp-portal-full-jdk17:${TAG}"]
 }
@@ -206,15 +205,6 @@ target "spatial-service" {
   tags = ["${DOCKER_REPO}/inbo-vbp-spatial-service:${TAG}"]
 }
 
-target "species-list" {
-  context = "./species-list"
-  contexts = {
-    "custom-gradle" = "target:custom-gradle-jdk11"
-  }
-  cache-from = ["${DOCKER_REPO}/inbo-vbp-species-list:${CACHE_TAG}"]
-  tags = ["${DOCKER_REPO}/inbo-vbp-species-list:${TAG}"]
-}
-
 group "all" {
   targets = [
     "alerts",
@@ -231,7 +221,6 @@ group "all" {
     "regions",
     "spatial-hub",
     "spatial-service",
-    "species-list",
     "portal-full",
     "portal-full-jdk17",
   ]
@@ -253,7 +242,6 @@ group "services" {
     "regions",
     "spatial-hub",
     "spatial-service",
-    "species-list",
   ]
 }
 

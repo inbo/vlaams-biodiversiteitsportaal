@@ -3,7 +3,7 @@
 # Two targets share this file:
 #   portal-full        Java 21: every war that starts on Java 21
 #   portal-full-jdk17  Java 17: the Grails 6 wars whose Groovy 3.0.11 compiles config at runtime
-#                      and fails on Java 21 class files (apikey, regions, species-list, biocache-hub)
+#                      and fails on Java 21 class files (apikey, regions, biocache-hub)
 # alerts (Grails 7, jakarta.servlet) needs Tomcat 10.1 and runs from its own image.
 
 ARG TOMCAT_IMAGE=tomcat:9.0.120-jdk21-corretto
@@ -67,9 +67,7 @@ RUN sh -x \
     && ln -s /config/collectory/i18n/crowdin /opt/atlas/i18n/collectory-plugin \
     && ln -s /config/collectory/i18n/override /var/opt/atlas/i18n/collectory-plugin \
     && ln -s /config/biocache-hub/i18n/downloads-plugin/crowdin /opt/atlas/i18n/downloads-plugin \
-    && ln -s /config/biocache-hub/i18n/downloads-plugin/override /var/opt/atlas/i18n/downloads-plugin \
-    && ln -s /config/species-list/i18n/crowdin /opt/atlas/i18n/specieslist-webapp \
-    && ln -s /config/species-list/i18n/override /var/opt/atlas/i18n/specieslist-webapp
+    && ln -s /config/biocache-hub/i18n/downloads-plugin/override /var/opt/atlas/i18n/downloads-plugin
 
 ENTRYPOINT ["/docker-entrypoint.sh"]
 
@@ -100,7 +98,7 @@ COPY --from=spatial-service /spatial-service.war webapps/
 COPY --from=spatial-service /opt/vbp /opt/vbp
 
 RUN cd conf/portal/localhost \
-    && rm apikey.xml regions.xml species-list.xml biocache-hub.xml sandbox-hub.xml \
+    && rm apikey.xml regions.xml biocache-hub.xml sandbox-hub.xml \
     && chown -R ${UID}:${GID} ${CATALINA_HOME}
 
 USER ${UID}:${GID}
@@ -112,10 +110,9 @@ COPY --from=apikey /apikey.war webapps/
 COPY --from=biocache-hub /biocache-hub.war webapps/
 RUN ln -s ./biocache-hub webapps/sandbox-hub
 COPY --from=regions /regions.war webapps/
-COPY --from=species-list /species-list.war webapps/
 
 RUN cd conf/portal/localhost \
-    && ls | grep -vxE 'apikey.xml|biocache-hub.xml|sandbox-hub.xml|regions.xml|species-list.xml' | xargs rm \
+    && ls | grep -vxE 'apikey.xml|biocache-hub.xml|sandbox-hub.xml|regions.xml' | xargs rm \
     && chown -R ${UID}:${GID} ${CATALINA_HOME}
 
 USER ${UID}:${GID}

@@ -83,7 +83,6 @@ services:
           - biocache-hub.vbp.internal
           - regions.vbp.internal
           - sandbox-hub.vbp.internal
-          - species-list.vbp.internal
     depends_on:
       mysql:
         condition: service_healthy

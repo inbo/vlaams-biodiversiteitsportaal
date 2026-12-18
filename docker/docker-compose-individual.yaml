@@ -179,26 +179,6 @@ services:
       mysql:
         condition: service_healthy
 
-  species-list:
-    image: ${DOCKER_REPO:-local}/inbo-vbp-species-list:dev
-    read_only: true
-    networks:
-      default:
-        aliases:
-          - species-list.vbp.internal
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    build:
-      context: species-list
-    environment:
-      ADDITIONAL_SPRING_CONFIG_LOCATIONS: "file:/config/common/common-docker.yml"
-    volumes:
-      - ../config:/config:ro
-      - ../config/species-list:/config/species-list:ro
-    depends_on:
-      mysql:
-        condition: service_healthy
-
   regions:
     image: ${DOCKER_REPO:-local}/inbo-vbp-regions:dev
     read_only: true

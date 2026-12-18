@@ -28,8 +28,8 @@ jobs:
       - name: Get all component versions
         id: versions
         env:
-          CONFIG_COMPONENTS: "alerts apikey bie-hub bie-index biocache-hub biocache-service collectory data-quality-filter-service grafana image-service logger namematching-service regions solr spatial-hub spatial-service species-list"
-          DOCKER_COMPONENTS: "alerts apikey bie-hub bie-index biocache-hub biocache-service collectory data-quality-filter-service image-service logger namematching-service regions spatial-hub spatial-service species-list"
+          CONFIG_COMPONENTS: "alerts apikey bie-hub bie-index biocache-hub biocache-service collectory data-quality-filter-service grafana image-service logger namematching-service regions solr spatial-hub spatial-service"
+          DOCKER_COMPONENTS: "alerts apikey bie-hub bie-index biocache-hub biocache-service collectory data-quality-filter-service image-service logger namematching-service regions spatial-hub spatial-service"
         run: |
           # Latest version of every component, so a failed deploy is caught up by the next run.
           # This overwrites any manual version pins in the terraform dev branch.

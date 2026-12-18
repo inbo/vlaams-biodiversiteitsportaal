@@ -5,7 +5,7 @@ set -e
 
 # Create initial data folders
 mkdir -p /data/ala-bie-hub /data/bie-index /data/ala-hub /data/biocache-service /data/collectory \
-         /data/spatial-data /data/specieslist-webapp
+         /data/spatial-data
 
 # Locally the public URLs are http://localhost/<service> (common.domain), and the services also call
 # those URLs server-side. Forward port 80 inside the container to nginx, so localhost means the same

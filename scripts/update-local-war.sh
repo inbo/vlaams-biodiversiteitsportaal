@@ -6,7 +6,7 @@ JAR_LOCATION=${2:?Second argument "jar location" must be provided}
 
 # Services in the Java 17 Tomcat (see docker/docker-compose.yaml), all others are in portal-full (Java 21)
 case "${SERVICE_NAME}" in
-  apikey|biocache-hub|regions|species-list)
+  apikey|biocache-hub|regions)
     CONTAINER=docker-portal-full-jdk17-1
     PORT=8082
     ;;

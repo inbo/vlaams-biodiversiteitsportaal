@@ -9,7 +9,7 @@
 #
 # Environment:
 #   AWS_PROFILE       profile with the developer role (default: inbo-dev); asks for MFA once
-#   MYSQL_DBS         default: "collectory apikey alerts logger specieslists"
+#   MYSQL_DBS         default: "collectory apikey alerts logger"
 #   POSTGRES_DBS      default: "layersdb images dataqualityfilter"
 #   SOLR_COLLECTIONS  default: "bie biocache"
 #   SOLR_MAX_DOCS     max documents per collection, 0 = all (default: 100000)
@@ -31,7 +31,7 @@ POSTGRES_CLIENT_IMAGE=postgis/postgis:16-3.4-alpine
 
 export AWS_PROFILE=${AWS_PROFILE:-inbo-dev}
 export AWS_REGION=${AWS_REGION:-eu-west-1}
-MYSQL_DBS=${MYSQL_DBS:-collectory apikey alerts logger specieslists}
+MYSQL_DBS=${MYSQL_DBS:-collectory apikey alerts logger}
 POSTGRES_DBS=${POSTGRES_DBS:-layersdb images dataqualityfilter}
 SOLR_COLLECTIONS=${SOLR_COLLECTIONS:-bie biocache}
 SOLR_MAX_DOCS=${SOLR_MAX_DOCS:-100000}
@@ -43,7 +43,7 @@ DEV_SOLR_HOST=solr-efs-1.vbp.internal
 # Per database: DEV secret holding its credentials, and the local owner
 declare -A SECRET=(
     [collectory]=/inbo/vbp/collectory [apikey]=/inbo/vbp/apikey [alerts]=/inbo/vbp/alerts
-    [logger]=/inbo/vbp/logger [specieslists]=/inbo/vbp/species-list
+    [logger]=/inbo/vbp/logger
     [layersdb]=/inbo/vbp/spatial-service [images]=/inbo/vbp/image-service
     [dataqualityfilter]=/inbo/vbp/data-quality-filter-service
 )
