@@ -2,7 +2,7 @@
 ARG BUILDPLATFORM=linux/amd64
 # Only used by namematching-service: its Lombok 1.18.32 builds on JDK 21 but
 # not on JDK 25. Keep in line with the Corretto 21 runtime image.
-FROM --platform=${BUILDPLATFORM} maven:3.9.16-amazoncorretto-21 AS builder
+FROM --platform=${BUILDPLATFORM} maven:3.10.0-amazoncorretto-27 AS builder
 
 RUN mkdir ~/.m2
 COPY settings.xml /root/.m2/settings.xml
