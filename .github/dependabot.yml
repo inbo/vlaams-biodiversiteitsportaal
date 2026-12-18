@@ -64,12 +64,16 @@ updates:
       # (e.g. #1313: -amazoncorretto-11 -> -amazoncorretto-25), so bump
       # maven by hand.
       - dependency-name: "maven"
+      # Each service picks its Java version (17 or 21) for the ALA code it runs,
+      # so move a service to a new Java major by hand.
+      - dependency-name: "amazoncorretto"
+        update-types: ["version-update:semver-major"]
     groups:
-      docker-minor-patch:
+      # One PR per image for all its Dockerfiles. No update-types filter on purpose:
+      # Dependabot never puts a digest-only refresh (same tag, new digest) in a group
+      # that has one, so the pinned base images would each get their own PR.
+      docker-updates:
         applies-to: version-updates
-        update-types:
-          - "minor"
-          - "patch"
         group-by: dependency-name
       docker-security:
         applies-to: security-updates
