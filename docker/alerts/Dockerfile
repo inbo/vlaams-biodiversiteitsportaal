@@ -5,7 +5,7 @@ ARG BUILDPLATFORM=linux/amd64
 # COMMIT must be a full commit SHA (checked after the checkout).
 ARG SOURCE=https://github.com/inbo/vbp-alerts.git
 # Branch develop-vbp
-ARG COMMIT=c269d5664e3e073bbd253894318b1948bcee7634
+ARG COMMIT=c5059732e9ac71a5436528dbc5a206e72719dcbb
 # App version at COMMIT (build.gradle), used for the war name and the labels
 ARG APP_VERSION=6.3.1
 

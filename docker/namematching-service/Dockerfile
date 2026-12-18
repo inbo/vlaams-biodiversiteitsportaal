@@ -5,7 +5,7 @@ ARG BUILDPLATFORM=linux/amd64
 # COMMIT must be a full commit SHA (checked after the checkout).
 ARG SOURCE=https://github.com/inbo/vbp-ala-namematching-service.git
 # Branch develop-vbp
-ARG COMMIT=e9a54cd44398f13d479051d6c725ed24f283d13a
+ARG COMMIT=034233cf55da343bfc15a6787c8adf1c2deec173
 # App version at COMMIT (pom.xml), used for the jar name and the labels
 ARG APP_VERSION=1.8.3
 
