@@ -1,0 +1,32 @@
+// Last open source patch releases of the Spring lines that apikey 1.7.0 already uses: Grails 5.2.1
+// pins Spring Boot 2.7.0 and the matching Spring versions. Applied on top of docker/gradle/init.gradle,
+// for apikey only. Only raises a version within the same line; remove once apikey itself is upgraded.
+def springPatches = [
+    "org.springframework.boot"    : [line: ~/2\.7\.\d+/, version: "2.7.18"],  // CVE-2023-20873
+    "org.springframework"         : [line: ~/5\.3\.\d+/, version: "5.3.39"],  // CVE-2023-20860
+    "org.springframework.security": [line: ~/5\.7\.\d+/, version: "5.7.14"],  // CVE-2022-31692
+    // Needed by Spring 5.3.26+: the bean provider of older versions doesn't support stream(), which
+    // RouterFunctionMapping calls at startup ("Multi element access not supported")
+    "io.micronaut.spring"         : [line: ~/4\.[12]\.\d+/, version: "4.2.2"],
+]
+// Spring Data modules have different version numbers within one release train (2021.2.18)
+def springDataPatches = [
+    "spring-data-mongodb" : [line: ~/3\.4\.\d+/, version: "3.4.18"],  // CVE-2022-22980
+    "spring-data-commons" : [line: ~/2\.7\.\d+/, version: "2.7.18"],
+    "spring-data-keyvalue": [line: ~/2\.7\.\d+/, version: "2.7.18"],
+    "spring-data-redis"   : [line: ~/2\.7\.\d+/, version: "2.7.18"],
+]
+
+// After the project is evaluated, so that it wins from the Spring dependency management plugin
+gradle.afterProject { project ->
+    project.configurations.configureEach {
+        resolutionStrategy.eachDependency { details ->
+            def patch = details.requested.group == "org.springframework.data" ?
+                springDataPatches[details.requested.name] : springPatches[details.requested.group]
+            if (patch && details.target.version ==~ patch.line) {
+                details.useVersion(patch.version)
+                details.because("Spring security patch releases, see spring-patches.init.gradle")
+            }
+        }
+    }
+}

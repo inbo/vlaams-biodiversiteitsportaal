@@ -24,6 +24,9 @@ RUN git clone -q ${SOURCE} . \
 
 COPY resources.xml ./grails-app/conf/spring/resources.xml
 
+# Spring Boot 2.7 / Spring 5.3 security patch releases, for apikey only
+COPY spring-patches.init.gradle /home/gradle/.gradle/init.d/spring-patches.init.gradle
+
 RUN --mount=type=cache,target=/gradle-cache,ro \
     gradle build assemble \
     -x test -x integrationTest
