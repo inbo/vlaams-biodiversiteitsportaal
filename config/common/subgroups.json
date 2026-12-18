@@ -48,7 +48,7 @@
                 "common": "Hares, Pikas, Rabbits"
             },
             {
-                "name": "PERRISODACTYLA",
+                "name": "PERISSODACTYLA",
                 "common": "Odd-toed hoofed"
             },
             {
@@ -144,10 +144,6 @@
             {
                 "name": "STRUTHIONIFORMES",
                 "common": "Ostriches"
-            },
-            {
-                "name": "TURNICIFORMES",
-                "common": "Buttonquails"
             }
         ]
     },
@@ -224,15 +220,11 @@
                 "common": "Stick Insects, Phasmids"
             },
             {
-                "name": "PHTHIRAPTERA",
-                "common": "Lice"
-            },
-            {
                 "name": "PLECOPTERA",
                 "common": "Stoneflies"
             },
             {
-                "name": "PSOCOPTERA",
+                "name": "PSOCODEA",
                 "common": "Booklice, Barklice, Barkflies"
             },
             {
@@ -342,7 +334,7 @@
                 "common": "Carpet Sharks"
             },
             {
-                "name": "PRISTIFORMES",
+                "name": "RHINOPRISTIFORMES",
                 "common": "Sawfish"
             },
             {
@@ -352,10 +344,6 @@
             {
                 "name": "RAJIFORMES",
                 "common": "Softnose Skates"
-            },
-            {
-                "name": "RHINOBATIFORMES",
-                "common": "Guitarfish"
             },
             {
                 "name": "SQUALIFORMES",
@@ -398,10 +386,6 @@
                 "common": "Spiny Eels"
             },
             {
-                "name": "SACCOPHARYNGIFORMES",
-                "common": "Sackpharynx Fishes"
-            },
-            {
                 "name": "ATHERINIFORMES",
                 "common": "Rainbow Fishes"
             },
@@ -427,7 +411,11 @@
             },
             {
                 "name": "PERCIFORMES",
-                "common": "Perch-like Fishes"
+                "common": "Perch-like Fishes",
+                "excluded": [
+                    "GASTEROSTEIFORMES",
+                    "SCORPAENIFORMES"
+                ]
             },
             {
                 "name": "PLEURONECTIFORMES",
@@ -458,7 +446,7 @@
                 "common": "Marine ray-finned fish"
             },
             {
-                "name": "LAMPRIDIFORMES",
+                "name": "LAMPRIFORMES",
                 "common": "Opahs"
             },
             {
@@ -466,7 +454,7 @@
                 "common": "Minnows"
             },
             {
-                "name": "GONORHYNCHIFORMES",
+                "name": "GONORYNCHIFORMES",
                 "common": "Milkfishes"
             },
             {
@@ -516,6 +504,30 @@
             {
                 "name": "OSTEOGLOSSIFORMES",
                 "common": "Bonytongues"
+            },
+            {
+                "name": "GOBIIFORMES",
+                "common": "Gobies"
+            },
+            {
+                "name": "CENTRARCHIFORMES",
+                "common": "Sunfishes"
+            },
+            {
+                "name": "CALLIONYMIFORMES",
+                "common": "Dragonets"
+            },
+            {
+                "name": "CARANGIFORMES",
+                "common": "Jacks"
+            },
+            {
+                "name": "MULLIFORMES",
+                "common": "Goatfishes"
+            },
+            {
+                "name": "SCOMBRIFORMES",
+                "common": "Mackerels"
             }
         ]
     },
@@ -524,7 +536,7 @@
         "taxonRank": "class",
         "taxa": [
             {
-                "name": "APLACOPHORA",
+                "name": "SOLENOGASTRES",
                 "common": "Solenogasters"
             },
             {
@@ -562,7 +574,7 @@
                 "common": "Crabs, Lobsters"
             },
             {
-                "name": "MAXILLOPODA",
+                "name": "THECOSTRACA",
                 "common": "Barnacles, Copepods"
             },
             {
@@ -588,7 +600,7 @@
                 "common": "Flowering plants"
             },
             {
-                "name": "FernsAndAllies",
+                "name": "ferns",
                 "common": "Ferns and Allies"
             },
             {
