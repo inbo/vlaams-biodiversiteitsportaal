@@ -86,8 +86,13 @@ test.describe("Biocache - Advanced search", () => {
   });
 
   test("Dataset search", async ({ page }) => {
-    const searchInput = "ABV";
-    await selectDataset(page, searchInput, "ABV - Common breeding birds in Flanders, Belgium");
+    // A dataset that has records on both dev and prod
+    const searchInput = "Chorus";
+    await selectDataset(
+      page,
+      searchInput,
+      "Meetnetten.be - Chorus counts for Amphibia in Flanders, Belgium",
+    );
     await submitActiveTab(page);
     await expectSearchResults(page, [searchInput]);
   });

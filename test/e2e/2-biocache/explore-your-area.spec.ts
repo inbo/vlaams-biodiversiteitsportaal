@@ -97,12 +97,18 @@ test.describe("Explore your area", () => {
     );
 
     // species lists tab: own table, own paging, and switching tabs keeps the species groups table
-    // (dev has no authoritative species lists, the lists table stays empty there)
+    // (on dev the lists can have no records in this area, then there is nothing to page through)
+    const listsResponse = page.waitForResponse((r) => r.url().includes("/explore/specieslists?"));
     await page.locator("a[href='#speciesListsTab']").click();
+    const lists: { speciesCount: number }[] = await (await listsResponse).json();
     const speciesLists = page.locator("#taxa-level-0-sl tbody tr");
-    if ((await speciesLists.count()) > 0) {
+    await expect(speciesLists).toHaveCount(lists.length);
+    await waitForExploreRequests(page);
+    // the first list is selected when the tab opens, clicking another one always loads it
+    const listIndex = lists.findIndex((list, idx) => idx > 0 && list.speciesCount > 0);
+    if (listIndex > 0) {
       const listRequest = page.waitForRequest((r) => r.url().includes("/explore/specieslist/"));
-      await speciesLists.first().click();
+      await speciesLists.nth(listIndex).click();
       expect(new URL((await listRequest).url()).searchParams.get("pageSize")).toBe("50");
       const listRows = page.locator("#rightListSL tbody tr:not(.loadMoreSpecies)");
       await expect(listRows.first()).toBeVisible();
