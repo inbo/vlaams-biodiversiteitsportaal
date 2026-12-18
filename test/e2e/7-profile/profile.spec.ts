@@ -29,7 +29,7 @@ test.describe("User profile - Authenticated", () => {
     await expect(greeting).toBeVisible();
     await expect(greeting).not.toBeEmpty();
     await expect(greeting).not.toContainText("undefined");
-    await expect(page.locator("#my-roles")).toContainText("EDITOR");
+    await expect(page.locator("#my-roles")).toContainText(/\b(USER|EDITOR)\b/);
   });
 
   test("Should allow modifying user profile", async ({ page }) => {

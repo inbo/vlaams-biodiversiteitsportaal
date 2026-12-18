@@ -1,5 +1,6 @@
 import { test, expect } from "../../support/fixtures";
 import { drag } from "../../support/helpers";
+import { isProd } from "../../support/env";
 import {
   addMenu,
   expectMapSnapshot,
@@ -35,11 +36,14 @@ test.describe("Spatial - Area", () => {
     await page.locator('input[value="environmentalEnvelope"]').check();
     await page.locator('button[name="next"]').click();
 
-    // Select an environmental range
-    await page.locator('input[testtag="searchLayer"]').pressSequentially("neerslag", { delay: 50 });
+    // Select an environmental range. Dev has no climate layers
+    const { layer, min } = isProd
+      ? { layer: "neerslag", min: "800" }
+      : { layer: "Veenwaarschijnlijkheid", min: "0.5" };
+    await page.locator('input[testtag="searchLayer"]').pressSequentially(layer, { delay: 50 });
     await page.locator(".autocomplete-item").first().click();
 
-    await page.locator('input[ng-model="selection.min"]').fill("800");
+    await page.locator('input[ng-model="selection.min"]').fill(min);
     await page.locator('button[testtag="next"]').click();
 
     await waitForProgress(page);

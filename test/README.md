@@ -29,6 +29,9 @@ E2E_TARGET_ENV=dev bunx playwright test e2e/3-bie/search.spec.ts --ui
 - The login/logout tests (`e2e/1-main-page/auth.spec.ts`) run last, as the
   teardown of the setup project: logging out ends the user's other sessions.
 - Every test fails on an uncaught exception in the page (`support/fixtures.ts`).
+- The tests run on both dev and prod, which have different data. Dev needs these
+  datasets for the tests: "Likona Invertebrates" (record number 1818) and
+  "Marternetwerk" (a fox near Ghent, for the map popup).
 - Map and chart screenshots are only compared on prod. The baselines in
   `snapshots/` (git LFS) must be generated in the CI container, so the fonts
   match:
