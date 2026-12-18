@@ -31,7 +31,7 @@ RUN --mount=type=cache,target=/gradle-cache,sharing=locked \
 
 RUN ls -la /project/build/libs/
 
-FROM amazoncorretto:21.0.13-al2023-headless
+FROM amazoncorretto:21.0.13-al2023-headless@sha256:51b9de15f321a9b54c5f1726db26139a244ab724a304b8c58ee0b5ca50be9611
 
 COPY --from=builder /opt/opentelemetry-agent /opt/opentelemetry-agent
 

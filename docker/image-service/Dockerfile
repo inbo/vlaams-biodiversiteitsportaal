@@ -54,7 +54,7 @@ RUN ! unzip -Z1 /project/image-service/build/libs/image-service-${APP_VERSION}.w
   | grep SNAPSHOT \
   | grep -vE "^WEB-INF/lib/(image-utils-${APP_VERSION}|images-client-plugin-[0-9.]+-SNAPSHOT)\.jar$"
 
-FROM amazoncorretto:21.0.13-al2023-headless
+FROM amazoncorretto:21.0.13-al2023-headless@sha256:51b9de15f321a9b54c5f1726db26139a244ab724a304b8c58ee0b5ca50be9611
 
 ARG SOURCE
 ARG COMMIT

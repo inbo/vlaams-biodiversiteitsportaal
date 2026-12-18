@@ -32,7 +32,7 @@ RUN --mount=type=cache,target=/gradle-cache,sharing=locked \
     rsync -a /home/gradle/.gradle/caches/modules-2 /gradle-cache \
     && rm /gradle-cache/modules-2/*.lock && rm /gradle-cache/modules-2/gc.properties
 
-FROM amazoncorretto:17.0.21-al2023-headless
+FROM amazoncorretto:17.0.21-al2023-headless@sha256:125c6992b9e3a8cfb1ce51a0c8aef174d04376f2cf85b969caef7db354c649a6
 
 COPY --from=builder /opt/opentelemetry-agent /opt/opentelemetry-agent
 
