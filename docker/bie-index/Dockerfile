@@ -5,11 +5,12 @@ ARG BUILDPLATFORM=linux/amd64
 # COMMIT must be a full commit SHA (checked after the checkout).
 ARG SOURCE=https://github.com/inbo/vbp-bie-index.git
 # Branch develop-vbp
-ARG COMMIT=0cdc4980d144e17d6e62af5c612bb5453d66e1a3
+ARG COMMIT=c5b2e655a37afe856ebb65c6810493d3b3392070
 # App version at COMMIT (build.gradle), used for the war name and the labels
 ARG APP_VERSION=3.2.0
 
-# Embedded Tomcat is raised to 9.0.125 in docker/gradle/init.gradle
+# Embedded Tomcat 9.0 and security patch releases of other libraries (pac4j 5.7, Jackson,
+# Netty, Bouncy Castle, ...) are set in docker/gradle/init.gradle
 FROM --platform=${BUILDPLATFORM} custom-gradle AS builder
 
 ARG SOURCE

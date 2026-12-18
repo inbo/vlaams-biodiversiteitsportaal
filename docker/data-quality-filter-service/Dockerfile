@@ -5,7 +5,8 @@ ARG BUILDPLATFORM=linux/amd64
 ARG SOURCE=https://github.com/AtlasOfLivingAustralia/data-quality-filter-service
 ARG COMMIT=53279ef22e005d44765f9efe768402b1c594f385
 
-# Embedded Tomcat is raised to 9.0.125 in docker/gradle/init.gradle
+# Embedded Tomcat 9.0 and security patch releases of other libraries (pac4j 5.7, Jackson,
+# Netty, Bouncy Castle, ...) are set in docker/gradle/init.gradle
 FROM --platform=${BUILDPLATFORM} custom-gradle AS builder
 
 ARG SOURCE
