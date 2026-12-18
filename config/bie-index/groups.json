@@ -31,7 +31,7 @@
   },
   {
     "speciesGroup": "Reptiles",
-    "taxonRank": "class",
+    "taxonRank": "order",
     "taxa": [
       {
         "name": "Testudines",
@@ -40,10 +40,6 @@
       {
         "name": "Crocodylia",
         "common": "Crocodiles"
-      },
-      {
-        "name": "Sphenodontia",
-        "common": "Tuatara"
       },
       {
         "name": "Squamata",
@@ -124,8 +120,8 @@
         "common": "Carpet Sharks"
       },
       {
-        "name": "PRISTIFORMES",
-        "common": "Sawfish"
+        "name": "RHINOPRISTIFORMES",
+        "common": "Sawfish, Guitarfish"
       },
       {
         "name": "PRISTIOPHORIFORMES",
@@ -134,10 +130,6 @@
       {
         "name": "RAJIFORMES",
         "common": "Softnose Skates"
-      },
-      {
-        "name": "RHINOBATIFORMES",
-        "common": "Guitarfish"
       },
       {
         "name": "SQUALIFORMES",
@@ -180,10 +172,6 @@
         "common": "Spiny Eels"
       },
       {
-        "name": "SACCOPHARYNGIFORMES",
-        "common": "Sackpharynx Fishes"
-      },
-      {
         "name": "ATHERINIFORMES",
         "common": "Rainbow Fishes"
       },
@@ -200,10 +188,6 @@
         "common": "Killifishes"
       },
       {
-        "name": "GASTEROSTEIFORMES",
-        "common": "Sticklebacks, Seahorses"
-      },
-      {
         "name": "MUGILIFORMES",
         "common": "Mullet Fish"
       },
@@ -214,14 +198,6 @@
       {
         "name": "PLEURONECTIFORMES",
         "common": "Flatfishes"
-      },
-      {
-        "name": "SCORPAENIFORMES",
-        "common": "Scorpion Fishes, Sculpins"
-      },
-      {
-        "name": "STEPHANOBERYCIFORMES",
-        "common": "Deep-sea Ray-finned Fishes"
       },
       {
         "name": "SYNBRANCHIFORMES",
@@ -240,7 +216,7 @@
         "common": "Marine Ray-finned Fish"
       },
       {
-        "name": "LAMPRIDIFORMES",
+        "name": "LAMPRIFORMES",
         "common": "Opahs"
       },
       {
@@ -248,7 +224,7 @@
         "common": "Minnows, Carps"
       },
       {
-        "name": "GONORHYNCHIFORMES",
+        "name": "GONORYNCHIFORMES",
         "common": "Milkfishes"
       },
       {
@@ -302,6 +278,134 @@
       {
         "name": "Acipenseriformes",
         "common": "Sturgeons, Paddlefish"
+      },
+      {
+        "name": "Acanthuriformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Acropomatiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Alepocephaliformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Amiiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Anabantiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Apogoniformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Blenniiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Callionymiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Carangiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Centrarchiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Characiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Cichliformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Crossognathiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Dactylopteriformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Echinorhiniformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Esociformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Galaxiiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Gobiesociformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Gobiiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Gymnotiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Hiodontiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Holocentriformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Lepidogalaxiiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Lepisosteiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Mulliformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Osmeriformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Percopsiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Polypteriformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Scombriformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Stylephoriformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Syngnathiformes",
+        "common": "Fish"
+      },
+      {
+        "name": "Trachichthyiformes",
+        "common": "Fish"
       }
     ]
   },
@@ -338,8 +442,8 @@
         "common": "Remipedes"
       },
       {
-        "name": "Maxillopoda",
-        "common": "Barnacles, Copepods"
+        "name": "Thecostraca",
+        "common": "Barnacles"
       },
       {
         "name": "Ostracoda",
@@ -348,6 +452,14 @@
       {
         "name": "Malacostraca",
         "common": "Crabs, Lobsters, Shrimp"
+      },
+      {
+        "name": "Copepoda",
+        "common": "Copepods"
+      },
+      {
+        "name": "Branchiura",
+        "common": "Fish Lice"
       }
     ]
   },
@@ -486,7 +598,7 @@
         "common": "Narrow-winged Damselflies"
       },
       {
-        "name": "Corbiculidae",
+        "name": "Cyrenidae",
         "common": "Basket Clams"
       },
       {
@@ -674,7 +786,7 @@
         "common": "Water Mites"
       },
       {
-        "name": "Hygrobatiidae",
+        "name": "Hygrobatidae",
         "common": "Water Mites"
       },
       {
@@ -990,7 +1102,7 @@
         "common": "Sand Hoppers"
       },
       {
-        "name": "Tanaidae",
+        "name": "Tanaididae",
         "common": "Tanaids"
       },
       {
@@ -1091,32 +1203,28 @@
   },
   {
     "speciesGroup": "ferns",
-    "taxonRank": "phylum",
+    "taxonRank": "class",
     "taxa": [
       {
-        "name": "Equisetophyta",
-        "common": "Horsetails"
+        "name": "Polypodiopsida",
+        "common": "Ferns, Horsetails"
       },
       {
-        "name": "Lycopodiophyta",
+        "name": "Lycopodiopsida",
         "common": "Clubmosses"
-      },
-      {
-        "name": "Polypodiophyta",
-        "common": "ferns"
-      },
-      {
-        "name": "Psilophyta",
-        "common": "Whisk Ferns"
       }
     ]
   },
   {
     "speciesGroup": "Angiosperms",
-    "taxonRank": "phylum",
+    "taxonRank": "class",
     "taxa": [
       {
-        "name": "Magnoliophyta",
+        "name": "Magnoliopsida",
+        "common": "Flowering Plants"
+      },
+      {
+        "name": "Liliopsida",
         "common": "Flowering Plants"
       }
     ]
@@ -1136,16 +1244,8 @@
     "taxonRank": "class",
     "taxa": [
       {
-        "name": "Eudicotidae",
-        "common": "Eudicots"
-      },
-      {
-        "name": "Eudicotyledonae",
-        "common": "Eudicots"
-      },
-      {
-        "name": "Eudicotyledons",
-        "common": "Eudicots"
+        "name": "Magnoliopsida",
+        "common": "Dicots"
       }
     ]
   },
@@ -1184,7 +1284,19 @@
     "taxonRank": "kingdom",
     "taxa": [
       {
-        "name": "Bacteria",
+        "name": "Bacillati",
+        "common": "Bacteria"
+      },
+      {
+        "name": "Pseudomonadati",
+        "common": "Bacteria"
+      },
+      {
+        "name": "Fusobacteriati",
+        "common": "Bacteria"
+      },
+      {
+        "name": "Thermotogati",
         "common": "Bacteria"
       }
     ]
@@ -1194,16 +1306,8 @@
     "taxonRank": "phylum",
     "taxa": [
       {
-        "name": "Bacillariophyta",
-        "common": "Diatoms"
-      },
-      {
         "name": "Chlorophyta",
         "common": "Green Algae"
-      },
-      {
-        "name": "Prasinophyta",
-        "common": "Prasinophyte Algae"
       },
       {
         "name": "Rhodophyta",
@@ -1226,7 +1330,7 @@
         "common": "Euglenids"
       },
       {
-        "name": "Cyanobacteria",
+        "name": "Cyanobacteriota",
         "common": "Blue-green Algae"
       }
     ]

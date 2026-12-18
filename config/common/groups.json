@@ -27,11 +27,10 @@
   },
   {
     "name": "Reptiles",
-    "rank": "classs",
+    "rank": "order",
     "included": [
       "Testudines",
       "Crocodylia",
-      "Sphenodontia",
       "Squamata"
     ],
     "excluded": [],
@@ -39,7 +38,6 @@
     "bieCommonNames": {
       "Testudines": "Tortoises, Turtles, Terrapins",
       "Crocodylia": "Crocodiles",
-      "Sphenodontia": "Tuatara",
       "Squamata": "Lizards, Snakes"
     }
   },
@@ -85,10 +83,9 @@
       "LAMNIFORMES",
       "MYLIOBATIFORMES",
       "ORECTOLOBIFORMES",
-      "PRISTIFORMES",
+      "RHINOPRISTIFORMES",
       "PRISTIOPHORIFORMES",
       "RAJIFORMES",
-      "RHINOBATIFORMES",
       "SQUALIFORMES",
       "SQUATINIFORMES",
       "TORPEDINIFORMES",
@@ -99,24 +96,20 @@
       "ANGUILLIFORMES",
       "ELOPIFORMES",
       "NOTACANTHIFORMES",
-      "SACCOPHARYNGIFORMES",
       "ATHERINIFORMES",
       "BELONIFORMES",
       "BERYCIFORMES",
       "CYPRINODONTIFORMES",
-      "GASTEROSTEIFORMES",
       "MUGILIFORMES",
       "PERCIFORMES",
       "PLEURONECTIFORMES",
-      "SCORPAENIFORMES",
-      "STEPHANOBERYCIFORMES",
       "SYNBRANCHIFORMES",
       "TETRAODONTIFORMES",
       "ZEIFORMES",
       "AULOPIFORMES",
-      "LAMPRIDIFORMES",
+      "LAMPRIFORMES",
       "CYPRINIFORMES",
-      "GONORHYNCHIFORMES",
+      "GONORYNCHIFORMES",
       "SILURIFORMES",
       "BATRACHOIDIFORMES",
       "GADIFORMES",
@@ -129,7 +122,39 @@
       "ATELEOPODIFORMES",
       "STOMIIFORMES",
       "OSTEOGLOSSIFORMES",
-      "Acipenseriformes"
+      "Acipenseriformes",
+      "Acanthuriformes",
+      "Acropomatiformes",
+      "Alepocephaliformes",
+      "Amiiformes",
+      "Anabantiformes",
+      "Apogoniformes",
+      "Blenniiformes",
+      "Callionymiformes",
+      "Carangiformes",
+      "Centrarchiformes",
+      "Characiformes",
+      "Cichliformes",
+      "Crossognathiformes",
+      "Dactylopteriformes",
+      "Echinorhiniformes",
+      "Esociformes",
+      "Galaxiiformes",
+      "Gobiesociformes",
+      "Gobiiformes",
+      "Gymnotiformes",
+      "Hiodontiformes",
+      "Holocentriformes",
+      "Lepidogalaxiiformes",
+      "Lepisosteiformes",
+      "Mulliformes",
+      "Osmeriformes",
+      "Percopsiformes",
+      "Polypteriformes",
+      "Scombriformes",
+      "Stylephoriformes",
+      "Syngnathiformes",
+      "Trachichthyiformes"
     ],
     "excluded": [],
     "parent": "Animals",
@@ -141,10 +166,9 @@
       "LAMNIFORMES": "Mackerel Sharks",
       "MYLIOBATIFORMES": "Batoids",
       "ORECTOLOBIFORMES": "Carpet Sharks",
-      "PRISTIFORMES": "Sawfish",
+      "RHINOPRISTIFORMES": "Sawfish, Guitarfish",
       "PRISTIOPHORIFORMES": "Saw Sharks",
       "RAJIFORMES": "Softnose Skates",
-      "RHINOBATIFORMES": "Guitarfish",
       "SQUALIFORMES": "Dogfish Sharks",
       "SQUATINIFORMES": "Angel Sharks",
       "TORPEDINIFORMES": "Electric Rays",
@@ -155,24 +179,20 @@
       "ANGUILLIFORMES": "Eels",
       "ELOPIFORMES": "Tarpons",
       "NOTACANTHIFORMES": "Spiny Eels",
-      "SACCOPHARYNGIFORMES": "Sackpharynx Fishes",
       "ATHERINIFORMES": "Rainbow Fishes",
       "BELONIFORMES": "Halfbeaks",
       "BERYCIFORMES": "Ray-finned Fishes",
       "CYPRINODONTIFORMES": "Killifishes",
-      "GASTEROSTEIFORMES": "Sticklebacks, Seahorses",
       "MUGILIFORMES": "Mullet Fish",
       "PERCIFORMES": "Perch-like Fishes",
       "PLEURONECTIFORMES": "Flatfishes",
-      "SCORPAENIFORMES": "Scorpion Fishes, Sculpins",
-      "STEPHANOBERYCIFORMES": "Deep-sea Ray-finned Fishes",
       "SYNBRANCHIFORMES": "Swamp Eels",
       "TETRAODONTIFORMES": "Pufferfish, Cowfish",
       "ZEIFORMES": "Boarfishes",
       "AULOPIFORMES": "Marine Ray-finned Fish",
-      "LAMPRIDIFORMES": "Opahs",
+      "LAMPRIFORMES": "Opahs",
       "CYPRINIFORMES": "Minnows, Carps",
-      "GONORHYNCHIFORMES": "Milkfishes",
+      "GONORYNCHIFORMES": "Milkfishes",
       "SILURIFORMES": "Catfishes",
       "BATRACHOIDIFORMES": "Toadfishes",
       "GADIFORMES": "Cods",
@@ -208,22 +228,26 @@
   },
   {
     "name": "Crustaceans",
-    "rank": "classs",
+    "rank": "class",
     "included": [
       "Branchiopoda",
       "Remipedia",
-      "Maxillopoda",
+      "Thecostraca",
       "Ostracoda",
-      "Malacostraca"
+      "Malacostraca",
+      "Copepoda",
+      "Branchiura"
     ],
     "excluded": [],
     "parent": "Arthropods",
     "bieCommonNames": {
       "Branchiopoda": "Fairy Shrimp, Clam Shrimp",
       "Remipedia": "Remipedes",
-      "Maxillopoda": "Barnacles, Copepods",
+      "Thecostraca": "Barnacles",
       "Ostracoda": "Seed Shrimp",
-      "Malacostraca": "Crabs, Lobsters, Shrimp"
+      "Malacostraca": "Crabs, Lobsters, Shrimp",
+      "Copepoda": "Copepods",
+      "Branchiura": "Fish Lice"
     }
   },
   {
@@ -269,7 +293,7 @@
       "Chironomidae",
       "Chloroperlidae",
       "Coenagrionidae",
-      "Corbiculidae",
+      "Cyrenidae",
       "Cordulegastridae",
       "Corduliidae",
       "Corixidae",
@@ -316,7 +340,7 @@
       "Hydropsychidae",
       "Hydroptilidae",
       "Hydryphantidae",
-      "Hygrobatiidae",
+      "Hygrobatidae",
       "Hygrobiidae",
       "Janiridae",
       "Lebertiidae",
@@ -395,7 +419,7 @@
       "Tabanidae",
       "Taeniopterygidae",
       "Talitridae",
-      "Tanaidae",
+      "Tanaididae",
       "Teutoniidae",
       "Thaumaleidae",
       "Tipulidae",
@@ -443,7 +467,7 @@
       "Chironomidae": "Non-biting Midges",
       "Chloroperlidae": "Green Stoneflies",
       "Coenagrionidae": "Narrow-winged Damselflies",
-      "Corbiculidae": "Basket Clams",
+      "Cyrenidae": "Basket Clams",
       "Cordulegastridae": "Goldenring Dragonflies",
       "Corduliidae": "Emerald Dragonflies",
       "Corixidae": "Water Boatmen",
@@ -490,7 +514,7 @@
       "Hydropsychidae": "Net-spinning Caddisflies",
       "Hydroptilidae": "Microcaddisflies",
       "Hydryphantidae": "Water Mites",
-      "Hygrobatiidae": "Water Mites",
+      "Hygrobatidae": "Water Mites",
       "Hygrobiidae": "Screech Beetles",
       "Janiridae": "Freshwater Isopods",
       "Lebertiidae": "Water Mites",
@@ -569,7 +593,7 @@
       "Tabanidae": "Horse Flies",
       "Taeniopterygidae": "Winter Stoneflies",
       "Talitridae": "Sand Hoppers",
-      "Tanaidae": "Tanaids",
+      "Tanaididae": "Tanaids",
       "Teutoniidae": "Water Mites",
       "Thaumaleidae": "Solitary Midges",
       "Tipulidae": "Crane Flies",
@@ -625,31 +649,30 @@
   },
   {
     "name": "ferns",
-    "rank": "phylum",
+    "rank": "class",
     "included": [
-      "Equisetophyta",
-      "Lycopodiophyta",
-      "Polypodiophyta",
-      "Psilophyta"
+      "Polypodiopsida",
+      "Lycopodiopsida"
     ],
     "excluded": [],
     "parent": "Plants",
     "bieCommonNames": {
-      "Equisetophyta": "Horsetails",
-      "Lycopodiophyta": "Clubmosses",
-      "Psilophyta": "Whisk Ferns"
+      "Polypodiopsida": "Ferns, Horsetails",
+      "Lycopodiopsida": "Clubmosses"
     }
   },
   {
     "name": "Angiosperms",
-    "rank": "phylum",
+    "rank": "class",
     "included": [
-      "Magnoliophyta"
+      "Magnoliopsida",
+      "Liliopsida"
     ],
     "excluded": [],
     "parent": "Plants",
     "bieCommonNames": {
-      "Magnoliophyta": "Flowering Plants"
+      "Magnoliopsida": "Flowering Plants",
+      "Liliopsida": "Flowering Plants"
     }
   },
   {
@@ -663,20 +686,16 @@
   },
   {
     "name": "Dicots",
-    "rank": "classs",
+    "rank": "class",
     "included": [
-      "Eudicotidae",
-      "Eudicotyledonae",
-      "Eudicotyledons"
+      "Magnoliopsida"
     ],
     "excluded": [
       "Liliopsida"
     ],
     "parent": "Angiosperms",
     "bieCommonNames": {
-      "Eudicotidae": "Eudicots",
-      "Eudicotyledonae": "Eudicots",
-      "Eudicotyledons": "Eudicots"
+      "Magnoliopsida": "Dicots"
     }
   },
   {
@@ -713,7 +732,10 @@
     "name": "Bacteria",
     "rank": "kingdom",
     "included": [
-      "Bacteria"
+      "Bacillati",
+      "Pseudomonadati",
+      "Fusobacteriati",
+      "Thermotogati"
     ],
     "excluded": []
   },
@@ -721,27 +743,23 @@
     "name": "Algae",
     "rank": "phylum",
     "included": [
-      "Bacillariophyta",
       "Chlorophyta",
-      "Prasinophyta",
       "Rhodophyta",
       "Cryptophyta",
       "Ochrophyta",
       "Cercozoa",
       "Euglenozoa",
-      "Cyanobacteria"
+      "Cyanobacteriota"
     ],
     "excluded": [],
     "bieCommonNames": {
-      "Bacillariophyta": "Diatoms",
       "Chlorophyta": "Green Algae",
-      "Prasinophyta": "Prasinophyte Algae",
       "Rhodophyta": "Red Algae",
       "Cryptophyta": "Cryptomonads",
       "Ochrophyta": "Golden-brown Algae",
       "Cercozoa": "Cercozoans",
       "Euglenozoa": "Euglenids",
-      "Cyanobacteria": "Blue-green Algae"
+      "Cyanobacteriota": "Blue-green Algae"
     }
   }
 ]
