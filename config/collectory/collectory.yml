@@ -83,8 +83,9 @@ gbifLicenceMappingUrl: file:///config/collectory/default-gbif-license-mapping.js
 gbifOrphansPublisherID: ""
 gbifRegistrationDryRun: true
 gbifRegistrationEnabled: false
-# Key GBIF-synced/repatriated records on occurrenceID instead of the collectory default (gbifID)
-gbifUniqueKeyTerm: occurrenceID
+# Default unique key term for GBIF-synced/repatriated resources, only used when the resource has no
+# termsForUniqueKey yet. Use the full URI: the pipelines don't recognise the short name gbifID.
+gbifUniqueKeyTerm: "http://rs.gbif.org/terms/1.0/gbifID"
 # Interpret the taxon fields (taxonKey, scientificName, ...) of GBIF downloads with the
 # Catalogue of Life eXtended Release instead of the obsolete GBIF Backbone Taxonomy.
 gbifDownloadChecklistKey: 7ddf754f-d193-4cc9-b351-99906754a03b
