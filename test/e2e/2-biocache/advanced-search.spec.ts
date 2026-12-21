@@ -126,7 +126,7 @@ test.describe("Biocache - Advanced search", () => {
     await page.locator("input#taxa_1[type=text]").fill("vulpes vulpes");
     await page.locator("input#taxa_2[type=text]").fill("pica pica");
     await page.locator("input#taxa_3[type=text]").fill("Castor canadensis");
-    await page.locator("input#taxa_4[type=text]").fill("Columba livia f. domestica");
+    await page.locator("input#taxa_4[type=text]").fill("Columba livia var. domestica");
 
     await page.locator("#species_group").selectOption("Dicots");
     await page.locator("#institution_collection").selectOption("INBO");
@@ -154,7 +154,7 @@ test.describe("Biocache - Advanced search", () => {
         "vulpes vulpes",
         "pica pica",
         "Castor canadensis",
-        "Columba livia f. domestica",
+        "Columba livia var. domestica",
         "Dicots",
         "Belgium",
         "INBO",
