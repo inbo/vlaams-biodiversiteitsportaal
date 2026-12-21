@@ -9,7 +9,7 @@ async function openTab(page: Page, tab: string) {
 
 test.describe("Bie - Species page", () => {
   test("Working species page", async ({ page }) => {
-    const speciesId = 2436940; // Bunny
+    const speciesId = "74ZBP"; // Bunny (Catalogue of Life id)
 
     await page.goto(`/bie-hub/species/${speciesId}`);
 
@@ -41,7 +41,8 @@ test.describe("Bie - Species page", () => {
       ["genus", "Oryctolagus"],
       ["species", "Oryctolagus cuniculus"],
     ]) {
-      const element = page.locator(`#classification .rank-${rank} > .name`).first();
+      // By rank label: the css class is shared with in-between ranks (infraphylum, subclass, ...)
+      const element = page.locator(`#classification dt:text-is("${rank}") + dd .name`);
       await expect(element).toBeVisible();
       await expect(element).toHaveText(name);
     }
@@ -76,7 +77,7 @@ test.describe("Bie - Species page", () => {
   });
 
   test("Working ABV tab", async ({ page }) => {
-    const speciesId = 2498036; // Greylag goose
+    const speciesId = "679X7"; // Greylag goose (Catalogue of Life id)
 
     await page.goto(`/bie-hub/species/${speciesId}`);
 
