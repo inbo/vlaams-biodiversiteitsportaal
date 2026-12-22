@@ -161,19 +161,15 @@
       },
       {
         "sort": "count",
-        "field": "state_conservation"
+        "field": "conservation_redlist_flanders"
       },
       {
         "sort": "count",
-        "field": "country_conservation"
+        "field": "conservation_iucn"
       },
       {
         "sort": "count",
         "field": "behavior"
-      },
-      {
-        "sort": "count",
-        "field": "dynamicProperties_iucnRedListCategory"
       }
     ]
   },
