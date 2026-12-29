@@ -93,9 +93,10 @@
       {
         "term": "occurrenceCount",
         "exists": true,
+        "comment": "Logarithmic boost: +10% for every factor 10 in occurrences, capped at +50% (100,000 occurrences). Needs the occurrences import step to run before the weights step. No Math.log10, Nashorn does not have it",
         "rules": [
           {
-            "weightExpression": "(0.0000001 * _value) + _weight"
+            "weightExpression": "_weight * (1.0 + 0.1 * Math.min(5.0, Math.log(1.0 + _value) / Math.LN10))"
           }
         ]
       }

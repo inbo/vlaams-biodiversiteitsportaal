@@ -33,11 +33,13 @@ test.describe("Bie - Simple search", () => {
     await expect(autocomplete).toContainText("pica pica", { ignoreCase: true });
   });
 
-  // Make sure the first result for bunny is the right one
+  // Make sure the first result for bunny is the right one.
+  // In the Catalogue of Life both the genus and the species are called "konijn",
+  // and the search weights (config/bie-index/weights.json) rank a genus above a species.
   test("Search results are ordered sanely (by occurrence count)", async ({ page }) => {
     await search(page, "konijn");
     await expect(page.locator("#search-results-list > *").first()).toContainText(
-      "Oryctolagus cuniculus (Linnaeus, 1758)",
+      "Oryctolagus Lilljeborg, 1873",
     );
   });
 });

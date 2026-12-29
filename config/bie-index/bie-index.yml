@@ -124,9 +124,10 @@ skin:
 
 useLegacyAuto: false
 import:
-  sequence: collectory,vernacular,layers,localities,conservation-lists,species-lists,favourites,weights,link-identifiers,occurrences,hidden-images,wiki-urls,suggest-index
+  # weights uses the counts from occurrences, and suggest-index uses the weights: keep them in this order
+  sequence: collectory,vernacular,layers,localities,conservation-lists,species-lists,favourites,link-identifiers,occurrences,weights,hidden-images,wiki-urls,suggest-index
   sequenceDaily: conservation-lists,species-lists,favourites,hidden-images,wiki-urls
-  sequenceWeekly: occurrences,layers,regions,localities,suggest-index
+  sequenceWeekly: occurrences,layers,regions,localities,weights,suggest-index
   dailyRunHour: 2
   weeklyRunDay: 6
   enableTasks: false
